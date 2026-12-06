@@ -1,33 +1,6 @@
-// TYPE SHOP — каталог и контакты. Укажи реальный Telegram username менеджера ниже.
-const SHOP = {
-  telegram: 'https://t.me/TYPE_SHOP_CONTACT',
-  products: [
-    {
-      id:'coffee', tag:'WOOD COLLECTION', name:'Coffee Edition',
-      subtitle:'Тёплая древесная отделка и кофейный характер.', price:'Цена по запросу',
-      badge:'COFFEE EDITION', category:'coffee',
-      status:'Предзаказ — уточняется', shipping:'Дата отправки уточняется',
-      images:['assets/coffee-main.png'], tags:['Деревянная отделка','Java Monster','Тёплая палитра'],
-      description:'Coffee Edition — мини-холодильник с тёплой деревянной отделкой, кофейной графикой и фирменным характером Java Monster. Это концепт внешнего оформления; комплектацию, доступность, стоимость и сроки отправки подтвердим перед заказом.'
-    },
-    {
-      id:'classic', tag:'CORE COLLECTION', name:'Classic Edition',
-      subtitle:'Чёрный корпус и фирменный зелёный акцент.', price:'Цена по запросу',
-      badge:'CLEAN DESIGN', category:'classic',
-      status:'Предзаказ — уточняется', shipping:'Дата отправки уточняется',
-      images:['assets/classic-main.png'], tags:['Чёрный корпус','Зелёный логотип','Минимализм'],
-      description:'Classic Edition — строгий полностью чёрный корпус с контрастным зелёным логотипом Monster. Никаких дополнительных узоров и декоративных элементов: только лаконичный фирменный дизайн. Характеристики и комплектацию уточним перед заказом.'
-    },
-    {
-      id:'christmas', tag:'LIMITED EDITION', name:'Christmas Edition',
-      subtitle:'Зимняя графика в белом, красном и зелёном цветах.', price:'Цена по запросу',
-      badge:'LIMITED EDITION', category:'christmas',
-      status:'Предзаказ — уточняется', shipping:'Дата отправки уточняется',
-      images:['assets/christmas-main.png','assets/christmas-detail.png'], tags:['Зимняя графика','Белый · красный · зелёный','Сезонная серия'],
-      description:'Christmas Edition — праздничное оформление в белой, красной и зелёной палитре: снежинки, зимние детали и логотип Monster в трёх цветах. Лимитированная сезонная концепция. Доступность, комплектацию, стоимость и сроки отправки подтвердим перед заказом.'
-    }
-  ]
-};
+// TYPE SHOP — логика каталога. Товары редактируются в products.js,
+// настройки магазина — в config.js.
+const SHOP = { ...SHOP_CONFIG, products: PRODUCTS };
 
 const $ = selector => document.querySelector(selector);
 let activeProduct = null;
@@ -37,7 +10,7 @@ let lastFocusedElement = null;
 
 function contact(product = null) {
   if (!SHOP.telegram || SHOP.telegram.includes('TYPE_SHOP_CONTACT')) {
-    alert('Контакт менеджера ещё не настроен. Укажи Telegram-ссылку в app.js в поле SHOP.telegram.');
+    alert('Контакт менеджера ещё не настроен. Укажи Telegram-ссылку в config.js в поле SHOP_CONFIG.telegram.');
     return;
   }
   const url = SHOP.telegram;
@@ -45,8 +18,18 @@ function contact(product = null) {
   else window.open(url, '_blank', 'noopener,noreferrer');
 }
 
+function formatPrice(product) {
+  if (product.price === null || product.price === undefined || product.price === '') return 'Цена по запросу';
+  const currency = product.currency || SHOP.currency || '₸';
+  const price = `${Number(product.price).toLocaleString('ru-RU')} ${currency}`;
+  if (product.discount > 0 && product.oldPrice) {
+    return `<span style="text-decoration:line-through;color:#92978c;font-weight:500">${Number(product.oldPrice).toLocaleString('ru-RU')} ${currency}</span> <strong>${price}</strong>`;
+  }
+  return price;
+}
+
 function renderProducts() {
-  const products = SHOP.products.filter(p => currentFilter === 'all' || p.category === currentFilter);
+  const products = SHOP.products.filter(p => p.active !== false && (currentFilter === 'all' || p.category === currentFilter)).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
   $('#count').textContent = `${String(products.length).padStart(2,'0')} МОДЕЛИ`;
   $('#productGrid').innerHTML = products.map(p => `
     <article class="product-card product-${p.id}">
@@ -58,7 +41,7 @@ function renderProducts() {
         <div class="card-meta"><span>${p.tag}</span><span>TYPE / 0${SHOP.products.indexOf(p)+1}</span></div>
         <h3>${p.name}</h3><p>${p.subtitle}</p>
         <div class="card-tags">${p.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
-        <div class="card-foot"><span class="price">${p.price}</span>
+        <div class="card-foot"><span class="price">${formatPrice(p)}</span>
         <button class="details-btn" data-open="${p.id}" type="button">Подробнее <span>↗</span></button></div>
       </div>
     </article>`).join('');
@@ -73,8 +56,11 @@ function openProduct(id) {
   $('#modalTag').textContent = activeProduct.tag;
   $('#modalTitle').textContent = activeProduct.name;
   $('#modalDescription').textContent = activeProduct.description;
-  $('#modalPrice').textContent = activeProduct.price;
+  $('#modalPrice').textContent = activeProduct.price === null || activeProduct.price === undefined || activeProduct.price === ''
+    ? 'Цена по запросу'
+    : `${Number(activeProduct.price).toLocaleString('ru-RU')} ${activeProduct.currency || SHOP.currency || '₸'}`;
   $('#modalStatus').textContent = activeProduct.status;
+  $('#modalAvailability').textContent = activeProduct.availability || activeProduct.status;
   $('#modalShipping').textContent = activeProduct.shipping;
   renderGallery();
   $('#modal').classList.add('open');
@@ -156,3 +142,13 @@ if (window.Telegram?.WebApp) {
 }
 
 renderProducts();
+
+
+// Brand intro: keep the logo on screen for 3.5 seconds, then reveal the shop.
+(() => {
+  const intro = document.getElementById('brandIntro');
+  if (!intro) return;
+  const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 3500;
+  window.setTimeout(() => intro.classList.add('is-hidden'), delay);
+  window.setTimeout(() => intro.remove(), delay + 650);
+})();

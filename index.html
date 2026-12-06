@@ -10,8 +10,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="config.js"></script>
+  <script src="products.js"></script>
 </head>
 <body id="top">
+  <div class="brand-intro" id="brandIntro" aria-label="TYPE SHOP — загрузка магазина">
+    <img class="brand-intro-logo" src="assets/type-logo.png" alt="Логотип TYPE SHOP">
+    <span class="brand-intro-name">TYPE SHOP</span>
+    <span class="brand-intro-caption">DESIGN OBJECTS</span>
+  </div>
+  <aside class="energy-drift" aria-label="Коллекционные банки энергетика">
+    <div class="energy-rail energy-rail-left">
+      <div class="energy-can can-independence"><span class="can-top"></span><span class="can-brand">MONSTER</span><span class="can-claw">Ⅲ</span><span class="can-edition">INDEPENDENCE<br>LIMITED</span><span class="can-tooltip">INDEPENDENCE LIMITED</span></div>
+      <div class="energy-can can-halloween"><span class="can-top"></span><span class="can-brand">MONSTER</span><span class="can-claw">Ⅲ</span><span class="can-edition">HALLOWEEN<br>EDITION</span><span class="can-tooltip">HALLOWEEN EDITION</span></div>
+      <div class="energy-can can-japan"><span class="can-top"></span><span class="can-brand">MONSTER</span><span class="can-claw">Ⅲ</span><span class="can-edition">JAPAN<br>COLLECTION</span><span class="can-tooltip">JAPAN COLLECTION</span></div>
+    </div>
+    <div class="energy-rail energy-rail-right">
+      <div class="energy-can can-christmas"><span class="can-top"></span><span class="can-brand">MONSTER</span><span class="can-claw">Ⅲ</span><span class="can-edition">HOLIDAY<br>EDITION</span><span class="can-tooltip">HOLIDAY EDITION</span></div>
+      <div class="energy-can can-gold"><span class="can-top"></span><span class="can-brand">MONSTER</span><span class="can-claw">Ⅲ</span><span class="can-edition">GOLD<br>RESERVE</span><span class="can-tooltip">GOLD RESERVE</span></div>
+      <div class="energy-can can-blue"><span class="can-top"></span><span class="can-brand">MONSTER</span><span class="can-claw">Ⅲ</span><span class="can-edition">ULTRA<br>COLLECTOR</span><span class="can-tooltip">ULTRA COLLECTOR</span></div>
+    </div>
+  </aside>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TYPE SHOP — главная">
       <span class="brand-mark" aria-hidden="true">T</span>
@@ -102,6 +121,7 @@
         <span class="eyebrow" id="modalTag"></span>
         <h2 id="modalTitle"></h2>
         <p id="modalDescription"></p>
+        <div class="meta-row"><span>Наличие</span><b id="modalAvailability">Уточняйте наличие</b></div>
         <div class="meta-row"><span>Статус</span><b id="modalStatus">Предзаказ — уточняется</b></div>
         <div class="meta-row"><span>Отправка</span><b id="modalShipping">Дата уточняется</b></div>
         <div class="modal-bottom"><strong id="modalPrice">Цена по запросу</strong><button class="primary" id="modalContact" type="button">Узнать подробности ↗</button></div>
