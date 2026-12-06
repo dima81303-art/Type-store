@@ -4,87 +4,107 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="TYPE SHOP — коллекция мини-холодильников с характером.">
-  <title>TYPE SHOP — мини-холодильники</title>
+  <meta name="description" content="TYPE SHOP — дизайнерские мини-холодильники и лимитированные коллекции.">
+  <title>TYPE SHOP — мини-холодильники с характером</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body id="top">
-  <div class="splash" id="splash" aria-label="TYPE SHOP">
-    <div class="splash-mark">T</div><div class="splash-name">TYPE SHOP</div>
-  </div>
-
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TYPE SHOP — главная">
-      <span class="brand-mark">T</span>
-      <span><b>TYPE SHOP</b><small>МИНИ-ХОЛОДИЛЬНИКИ</small></span>
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span class="brand-copy"><b>TYPE SHOP</b><small>МИНИ-ХОЛОДИЛЬНИКИ</small></span>
     </a>
-    <button class="icon-button" id="contactTop" aria-label="Связаться в Telegram">↗</button>
+    <button class="header-contact" id="contactTop" type="button">Связаться <span aria-hidden="true">↗</span></button>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">КОЛЛЕКЦИЯ TYPE SHOP</span>
-        <h1>ХОЛОДИЛЬНИКИ<br>С ХАРАКТЕРОМ.</h1>
-        <p>Не просто техника. Деталь интерьера и часть твоего стиля.</p>
-        <button class="primary" id="goCatalog">Смотреть коллекцию <span>→</span></button>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-visual">
+        <span class="hero-index">TYPE SHOP / COLLECTION 01</span>
+        <img src="assets/coffee-main.png" alt="Мини-холодильник Coffee Edition с деревянной отделкой" fetchpriority="high">
+        <span class="hero-edition">DESIGN OBJECTS</span>
       </div>
-      <img src="assets/coffee-main.png" alt="Мини-холодильник Coffee Edition" fetchpriority="high">
+      <div class="hero-copy">
+        <span class="eyebrow">НЕОБЫЧНАЯ ТЕХНИКА ДЛЯ ТВОЕГО ПРОСТРАНСТВА</span>
+        <h1 id="heroTitle">Дизайн, который<br>охлаждает<span>.</span></h1>
+        <p>Три авторских оформления мини-холодильника. Выбирай настроение — от тёплого дерева до чистого чёрного и праздничной зимней графики.</p>
+        <button class="primary" id="goCatalog" type="button">Выбрать дизайн <span aria-hidden="true">↘</span></button>
+      </div>
+      <div class="hero-bottomline"><span>01 — 03</span><span>ЛИМИТИРОВАННЫЕ ДИЗАЙНЫ</span></div>
     </section>
 
-    <section class="collections" aria-label="Фильтр коллекции">
-      <button class="collection-chip active" data-filter="all"><span>✦</span> Все дизайны</button>
-      <button class="collection-chip" data-filter="christmas"><span>❄</span> Christmas</button>
-      <button class="collection-chip" data-filter="coffee"><span>☕</span> Coffee</button>
-      <button class="collection-chip" data-filter="classic"><span>◈</span> Classic</button>
+    <section class="collections-section" aria-label="Коллекции">
+      <div class="section-kicker"><span>КОЛЛЕКЦИИ</span><span>ЛИСТАЙ В СТОРОНУ ↔</span></div>
+      <div class="collections" role="group" aria-label="Фильтр коллекции">
+        <button class="collection-chip active" data-filter="all" type="button"><span class="chip-symbol">✳</span><span>Все дизайны</span></button>
+        <button class="collection-chip" data-filter="christmas" type="button"><span class="chip-symbol">✳</span><span>Christmas</span></button>
+        <button class="collection-chip" data-filter="coffee" type="button"><span class="chip-symbol">◒</span><span>Coffee</span></button>
+        <button class="collection-chip" data-filter="classic" type="button"><span class="chip-symbol">◇</span><span>Classic</span></button>
+      </div>
     </section>
 
     <section class="catalog" id="catalog">
       <div class="section-heading">
-        <div><span class="eyebrow">TYPE SHOP COLLECTION</span><h2>Выбери свой дизайн</h2></div>
-        <span class="count" id="count">3 МОДЕЛИ</span>
+        <div><span class="eyebrow">TYPE SHOP COLLECTION</span><h2>Выбери свой дизайн<span>.</span></h2></div>
+        <span class="count" id="count">03 МОДЕЛИ</span>
       </div>
-      <div class="product-grid" id="productGrid"></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
     </section>
 
-    <section class="promise" id="about">
-      <div class="promise-item"><span>01</span><div><b>Авторский дизайн</b><small>Коллекции с собственным характером</small></div></div>
-      <div class="promise-item"><span>02</span><div><b>Предзаказ напрямую</b><small>Наличие и сроки подтверждаем лично</small></div></div>
-      <div class="promise-item"><span>03</span><div><b>Без лишних форм</b><small>Обсудим детали заказа в Telegram</small></div></div>
+    <section class="brand-note" id="about">
+      <div class="note-top"><span class="eyebrow">БОЛЬШЕ, ЧЕМ ТЕХНИКА</span><span class="note-number">TS—01</span></div>
+      <h2>Характер<br>виден в деталях<span>.</span></h2>
+      <p>Три самостоятельных визуальных характера на одной компактной базе. Выразительный предмет для дома, рабочего пространства или личной коллекции.</p>
+      <div class="note-points">
+        <div><span>01</span><b>Выразительный дизайн</b><small>Коллекции с разным настроением и эстетикой.</small></div>
+        <div><span>02</span><b>Подробности лично</b><small>Уточняем комплектацию, доступность и стоимость.</small></div>
+        <div><span>03</span><b>Простой заказ</b><small>Помогаем выбрать модель в Telegram.</small></div>
+      </div>
+    </section>
+
+    <section class="contact-panel">
+      <span class="eyebrow">ЕСТЬ ВОПРОСЫ?</span>
+      <h2>Какой дизайн<br>твой?</h2>
+      <p>Напиши нам — расскажем о коллекциях и поможем с выбором.</p>
+      <button class="primary primary-light" id="contactBottom" type="button">Обсудить заказ <span aria-hidden="true">↗</span></button>
     </section>
   </main>
 
   <footer>
-    <div class="footer-brand"><span class="brand-mark">T</span><b>TYPE SHOP</b></div>
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true">T</span><b>TYPE SHOP</b></div>
     <p>Твой стиль. Твоя коллекция.</p>
-    <button class="footer-contact" id="contactBottom">Обсудить заказ в Telegram ↗</button>
-    <small class="fineprint">Изображения представлены как визуальные концепты. Итоговая комплектация, цена и сроки отправки подтверждаются перед заказом.</small>
+    <small class="fineprint">Изображения могут представлять визуальные концепции дизайна. Фактические характеристики, комплектация, стоимость и сроки отправки подтверждаются перед оформлением заказа.</small>
+    <small class="copyright">© TYPE SHOP</small>
   </footer>
 
-  <nav class="bottom-nav" aria-label="Навигация">
-    <a class="selected" href="#top"><span>⌂</span>Главная</a>
-    <a href="#catalog"><span>▦</span>Каталог</a>
-    <a href="#about"><span>◇</span>О магазине</a>
-    <button id="contactNav"><span>↗</span>Контакты</button>
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <a class="selected" href="#top"><span aria-hidden="true">⌂</span>Главная</a>
+    <a href="#catalog"><span aria-hidden="true">▦</span>Каталог</a>
+    <a href="#about"><span aria-hidden="true">◇</span>О магазине</a>
+    <button id="contactNav" type="button"><span aria-hidden="true">↗</span>Контакты</button>
   </nav>
 
   <div class="modal-backdrop" id="modal" aria-hidden="true">
     <article class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="close-modal" id="closeModal" aria-label="Закрыть">×</button>
+      <button class="close-modal" id="closeModal" type="button" aria-label="Закрыть">×</button>
       <div class="gallery">
-        <button class="gallery-arrow prev" id="prevImage" aria-label="Предыдущее фото">‹</button>
+        <button class="gallery-arrow prev" id="prevImage" type="button" aria-label="Предыдущее фото">‹</button>
         <img id="modalImage" src="" alt="Фото холодильника">
-        <button class="gallery-arrow next" id="nextImage" aria-label="Следующее фото">›</button>
+        <button class="gallery-arrow next" id="nextImage" type="button" aria-label="Следующее фото">›</button>
+        <span class="gallery-counter" id="galleryCounter">01 / 01</span>
       </div>
-      <div class="gallery-hint">Листайте фотографии стрелками или свайпом</div>
+      <div class="gallery-hint">Листай фотографии свайпом</div>
       <div class="thumbs" id="thumbs"></div>
       <div class="modal-info">
         <span class="eyebrow" id="modalTag"></span>
-        <h2 id="modalTitle"></h2><p id="modalDescription"></p>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
         <div class="meta-row"><span>Статус</span><b id="modalStatus">Предзаказ — уточняется</b></div>
         <div class="meta-row"><span>Отправка</span><b id="modalShipping">Дата уточняется</b></div>
-        <div class="modal-bottom"><strong id="modalPrice">Цена по запросу</strong><button class="primary" id="modalContact">Узнать подробности ↗</button></div>
+        <div class="modal-bottom"><strong id="modalPrice">Цена по запросу</strong><button class="primary" id="modalContact" type="button">Узнать подробности ↗</button></div>
         <small class="fineprint">Подтвердим наличие, стоимость и ориентировочную дату отправки в личной переписке.</small>
       </div>
     </article>
