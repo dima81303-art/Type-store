@@ -1,7 +1,7 @@
 // TYPE SHOP — настройки магазина. Измени Telegram-ссылку и данные товаров здесь.
 const SHOP = {
   // Вставь сюда username менеджера, например: 'https://t.me/my_username'
-  telegram: 'https://t.me/TYPE_SHOP_CONTACT',
+  telegram: 'https://t.me/TupeShopapp_app',
   products: [
     {
       id:'christmas', tag:'LIMITED EDITION', name:'Christmas Edition',
