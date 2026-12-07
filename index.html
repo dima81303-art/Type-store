@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fafbf8">
-  <meta name="description" content="TYPE SHOP — дизайнерские мини-холодильники и лимитированные коллекции.">
-  <title>TYPE SHOP — мини-холодильники с характером</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="TYPE SHOP — лимитированные коллекции и объекты с новогодней скидкой.">
+  <title>TYPE SHOP — новогодний дроп</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -13,67 +13,129 @@
   <script src="config.js"></script>
   <script src="products.js"></script>
 </head>
-<body id="top" class="theme-light">
-  <!-- Банки Monster на заднем фоне текста и карточек -->
-  <div class="monster-bg-layer" aria-hidden="true">
-    <img class="bg-can bg-can-1" src="assets/monster-cans/pipeline-punch.png" alt="" onerror="this.remove()">
-    <img class="bg-can bg-can-2" src="assets/monster-cans/mango-loco.png" alt="" onerror="this.remove()">
-    <img class="bg-can bg-can-3" src="assets/monster-cans/pacific-punch.png" alt="" onerror="this.remove()">
-    <img class="bg-can bg-can-4" src="assets/monster-cans/independence.png" alt="" onerror="this.remove()">
-    <img class="bg-can bg-can-5" src="assets/monster-cans/strawberry.png" alt="" onerror="this.remove()">
-    <img class="bg-can bg-can-6" src="assets/monster-cans/voodoo.png" alt="" onerror="this.remove()">
-  </div>
-
-  <!-- Заставка с логотипом TYPE SHOP -->
+<body id="top">
+  <!-- Заставка с классическим зелёным логотипом Monster -->
   <div class="brand-intro" id="brandIntro" aria-label="TYPE SHOP — загрузка магазина">
-    <div class="brand-intro-logo brand-logo-svg" aria-hidden="true">
-      <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="4" y="4" width="60" height="60" rx="16" stroke="currentColor" stroke-width="2.5"/>
-        <path d="M22 19V49M34 15V53M46 19V49" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <div class="brand-intro-logo" aria-hidden="true">
+      <svg width="76" height="76" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 9C8.2 18.5 9.6 29.5 14.2 39C14.8 31 15.6 22 15.4 13.5C17.8 21.5 19.4 30.5 20.2 39.5C21.8 31 23.2 22 23.4 13.5C25.8 21.5 27.6 30.5 28.6 39.5C30.4 31 31.8 22 32.2 13.5C34.2 21.5 35.8 30.5 36.8 39C39.2 30 40.4 19.5 39.2 9C36.8 15.5 35.4 22.5 34.8 29C33.4 21.5 31.6 14.5 29.4 9C27.6 16 26.4 23 26 29.5C24.4 21.5 22.4 14.5 20 9C18.2 16 17.2 23 16.8 29.5C15.2 21.5 12.8 14.5 9 9Z" fill="#22c55e"/>
       </svg>
     </div>
     <span class="brand-intro-name">TYPE SHOP</span>
-    <span class="brand-intro-caption">DESIGN OBJECTS &amp; LIMITED</span>
+    <span class="brand-intro-caption">NEW YEAR DROP</span>
   </div>
 
+  <!-- Шапка: слева классический зелёный логотип Monster, справа 3 полоски -->
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TYPE SHOP — главная">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.4"/>
-          <path d="M11 10V22M16 8V24M21 10V22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <span class="monster-logo" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 9C8.2 18.5 9.6 29.5 14.2 39C14.8 31 15.6 22 15.4 13.5C17.8 21.5 19.4 30.5 20.2 39.5C21.8 31 23.2 22 23.4 13.5C25.8 21.5 27.6 30.5 28.6 39.5C30.4 31 31.8 22 32.2 13.5C34.2 21.5 35.8 30.5 36.8 39C39.2 30 40.4 19.5 39.2 9C36.8 15.5 35.4 22.5 34.8 29C33.4 21.5 31.6 14.5 29.4 9C27.6 16 26.4 23 26 29.5C24.4 21.5 22.4 14.5 20 9C18.2 16 17.2 23 16.8 29.5C15.2 21.5 12.8 14.5 9 9Z" fill="#22c55e"/>
         </svg>
       </span>
-      <span class="brand-copy"><b>TYPE SHOP</b><small>МИНИ-ХОЛОДИЛЬНИКИ</small></span>
+      <span class="brand-title">TYPE SHOP</span>
     </a>
-    <button class="header-contact" id="contactTop" type="button">Связаться <span aria-hidden="true">↗</span></button>
+
+    <button class="menu-burger" id="openMenuBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
-  <main>
-    <!-- Главный экран -->
-    <section class="hero hero-editorial" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <span class="eyebrow">TYPE SHOP / COLLECTION 01</span>
-        <h1 id="heroTitle">Дизайнерские объекты<br>с ледяным характером<span>.</span></h1>
-        <p>Эстетика редких банок, кастомных деталей и компактных мини-холодильников для вашего интерьера.</p>
-        <div class="hero-actions">
-          <button class="primary" id="goCatalog" type="button">Смотреть каталог <span aria-hidden="true">↘</span></button>
+  <!-- Чёрная бегущая строка с красными буквами к Новому году -->
+  <div class="ny-marquee" role="region" aria-label="Новогодняя скидка">
+    <div class="ny-marquee-track">
+      <span>НОВОГОДНЯЯ СКИДКА ДО -25% • УСПЕЙ ЗАБРАТЬ ДО НОВОГО ГОДА • TYPE SHOP DROP •</span>
+      <span>НОВОГОДНЯЯ СКИДКА ДО -25% • УСПЕЙ ЗАБРАТЬ ДО НОВОГО ГОДА • TYPE SHOP DROP •</span>
+      <span>НОВОГОДНЯЯ СКИДКА ДО -25% • УСПЕЙ ЗАБРАТЬ ДО НОВОГО ГОДА • TYPE SHOP DROP •</span>
+      <span>НОВОГОДНЯЯ СКИДКА ДО -25% • УСПЕЙ ЗАБРАТЬ ДО НОВОГО ГОДА • TYPE SHOP DROP •</span>
+    </div>
+  </div>
+
+  <!-- Меню по кнопке из 3 полосок: Контакты, Корзина, Избранное -->
+  <div class="drawer-backdrop" id="menuDrawer" aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Меню магазина">
+      <div class="drawer-head">
+        <b>МЕНЮ TYPE SHOP</b>
+        <button class="drawer-close" id="closeMenuBtn" type="button" aria-label="Закрыть меню">×</button>
+      </div>
+
+      <nav class="drawer-nav">
+        <button class="drawer-item" id="drawerFavoritesBtn" type="button">
+          <span>Избранное</span>
+          <em id="favCountBadge">0</em>
+        </button>
+        <button class="drawer-item" id="drawerCartBtn" type="button">
+          <span>Корзина</span>
+          <em id="cartCountBadge">0</em>
+        </button>
+        <button class="drawer-item" id="drawerContactsBtn" type="button">
+          <span>Контакты (@mediummi)</span>
+          <em>↗</em>
+        </button>
+      </nav>
+
+      <div class="drawer-section" id="drawerSectionContent">
+        <p class="drawer-hint">Выбери раздел выше: посмотри избранные позиции, товары в корзине или перейди в личку @mediummi для оформления заказа.</p>
+      </div>
+    </aside>
+  </div>
+
+  <main class="shop-main">
+    <div class="filter-bar" role="tablist" aria-label="Категории">
+      <button class="filter-pill active" data-filter="all" type="button">Всё</button>
+      <button class="filter-pill" data-filter="box" type="button">Боксы</button>
+      <button class="filter-pill" data-filter="fridge" type="button">Холодильники</button>
+      <button class="filter-pill" data-filter="limited" type="button">Лимитка</button>
+    </div>
+
+    <section class="grid-catalog" id="catalog" aria-label="Каталог товаров">
+      <div class="items-grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <!-- Модальное окно товара -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="modal-x" id="closeProductModal" type="button" aria-label="Закрыть">×</button>
+      <div class="pm-visual" id="pmVisual"></div>
+      <div class="pm-body">
+        <span class="pm-badge" id="pmBadge"></span>
+        <h2 id="pmTitle"></h2>
+        <p id="pmDesc"></p>
+        <div class="pm-price-row">
+          <strong id="pmPrice"></strong>
+          <span id="pmOldPrice"></span>
+        </div>
+        <div class="pm-actions">
+          <button class="btn-dark" id="pmAddCart" type="button">В корзину</button>
+          <button class="btn-outline" id="pmToggleFav" type="button">В избранное</button>
+          <button class="btn-red" id="pmOrderNow" type="button">Заказать @mediummi ↗</button>
         </div>
       </div>
-      <div class="hero-bottomline"><span>01 — 03</span><span>ЛИМИТИРОВАННЫЕ ДИЗАЙНЫ</span></div>
-    </section>
+    </article>
+  </div>
 
-    <section class="collections-section" aria-label="Коллекции">
-      <div class="section-kicker"><span>КОЛЛЕКЦИИ</span><span>ЛИСТАЙ В СТОРОНУ ↔</span></div>
-      <div class="collections" role="group" aria-label="Фильтр коллекции">
-        <button class="collection-chip active" data-filter="all" type="button"><span class="chip-symbol">✳</span><span>Все дизайны</span></button>
-        <button class="collection-chip" data-filter="christmas" type="button"><span class="chip-symbol">✳</span><span>Christmas</span></button>
-        <button class="collection-chip" data-filter="coffee" type="button"><span class="chip-symbol">◒</span><span>Coffee</span></button>
-        <button class="collection-chip" data-filter="classic" type="button"><span class="chip-symbol">◇</span><span>Classic</span></button>
+  <!-- Модальное окно контактов (@mediummi) -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <article class="modal-card contact-card" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+      <button class="modal-x" id="closeContactModal" type="button" aria-label="Закрыть">×</button>
+      <span class="pm-badge">КОНТАКТЫ И ЗАКАЗ</span>
+      <h2 id="cmTitle">Оформление в Telegram</h2>
+      <p id="cmSubtitle">Напиши напрямую в личку <b>@mediummi</b> — подтвердим новогоднюю скидку и оформим заказ.</p>
+      <div class="cm-box">
+        <div><span>Личный контакт</span><strong>@mediummi</strong></div>
+        <div><span>Акция</span><strong>Новогодняя скидка</strong></div>
       </div>
-    </section>
+      <div class="pm-actions">
+        <a class="btn-red btn-link" id="cmTgLink" href="https://t.me/mediummi" target="_blank" rel="noopener noreferrer">Написать @mediummi ↗</a>
+        <button class="btn-outline" id="cmCopyLink" type="button">Скопировать ссылку</button>
+      </div>
+      <small class="cm-note" id="cmStatus">Ссылка откроет личный чат @mediummi.</small>
+    </article>
+  </div>
 
-    <section class="catalog" id="catalog">
-      <div class="section-heading">
-        <div><span class="eyebrow">TYPE SHOP COLLECTION</span><h2>Выбери свой дизайн<span>.</span></h2></div>
-        <span class="count" id="count">03 МО
+  <script src="app.js"></script>
+</body>
+</html>
