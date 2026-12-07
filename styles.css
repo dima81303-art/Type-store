@@ -28,9 +28,9 @@ button { font: inherit; cursor: pointer; }
 
 .falling-can {
   position: absolute;
-  top: -150px;
-  width: var(--can-size, 54px);
-  opacity: var(--can-opacity, 0.24);
+  top: -170px;
+  width: var(--can-size, 56px);
+  opacity: var(--can-opacity, 0.25);
   will-change: transform;
   animation: canFall var(--fall-duration, 14s) linear var(--fall-delay, 0s) infinite;
 }
@@ -49,15 +49,15 @@ button { font: inherit; cursor: pointer; }
   height: auto;
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22));
 }
 
 @keyframes canFall {
   0% {
-    transform: translate3d(0, -160px, 0);
+    transform: translate3d(0, -180px, 0);
   }
   100% {
-    transform: translate3d(var(--drift-x, 18px), calc(100vh + 190px), 0);
+    transform: translate3d(var(--drift-x, 18px), calc(100vh + 200px), 0);
   }
 }
 
