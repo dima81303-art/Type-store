@@ -91,170 +91,198 @@ const FALLBACK_PRODUCTS = [
 const MONSTER_FLAVORS = [
   {
     id: 'usa',
-    shortTag: 'ULTRA USA',
-    clawFill: '#e5e7eb',
+    line1: 'ULTRA',
+    line2: 'RED WHITE & BLUE',
+    clawFill: 'url(#silverClaw)',
     clawStroke: '#111111',
-    accent: '#ef233c',
-    renderBody: (uid) => `
-      <rect x="6" y="16" width="68" height="56" fill="#1b3b8c"/>
-      <circle cx="20" cy="28" r="2.2" fill="#fff"/>
-      <circle cx="34" cy="26" r="2.2" fill="#fff"/>
-      <circle cx="48" cy="28" r="2.2" fill="#fff"/>
-      <circle cx="60" cy="30" r="2.2" fill="#fff"/>
-      <circle cx="26" cy="40" r="2.2" fill="#fff"/>
-      <circle cx="40" cy="40" r="2.2" fill="#fff"/>
-      <circle cx="54" cy="42" r="2.2" fill="#fff"/>
-      <g transform="rotate(-18 40 115)">
-        <rect x="-15" y="72" width="110" height="10" fill="#d9232e"/>
-        <rect x="-15" y="82" width="110" height="10" fill="#ffffff"/>
-        <rect x="-15" y="92" width="110" height="10" fill="#d9232e"/>
-        <rect x="-15" y="102" width="110" height="10" fill="#ffffff"/>
-        <rect x="-15" y="112" width="110" height="10" fill="#d9232e"/>
-        <rect x="-15" y="122" width="110" height="10" fill="#ffffff"/>
-        <rect x="-15" y="132" width="110" height="14" fill="#d9232e"/>
+    renderArtwork: (uid) => `
+      <rect x="6" y="18" width="68" height="62" fill="#183684"/>
+      <polygon points="18,29 19.6,33.5 24.4,33.5 20.5,36.3 22,40.8 18,38 14,40.8 15.5,36.3 11.6,33.5 16.4,33.5" fill="#ffffff"/>
+      <polygon points="34,27 35.6,31.5 40.4,31.5 36.5,34.3 38,38.8 34,36 30,38.8 31.5,34.3 27.6,31.5 32.4,31.5" fill="#ffffff"/>
+      <polygon points="50,29 51.6,33.5 56.4,33.5 52.5,36.3 54,40.8 50,38 46,40.8 47.5,36.3 43.6,33.5 48.4,33.5" fill="#ffffff"/>
+      <polygon points="64,32 65.4,36 69.6,36 66.2,38.4 67.5,42.4 64,40 60.5,42.4 61.8,38.4 58.4,36 62.6,36" fill="#ffffff"/>
+      <polygon points="24,45 25.4,49 29.6,49 26.2,51.4 27.5,55.4 24,53 20.5,55.4 21.8,51.4 18.4,49 22.6,49" fill="#ffffff"/>
+      <polygon points="41,44 42.4,48 46.6,48 43.2,50.4 44.5,54.4 41,52 37.5,54.4 38.8,50.4 35.4,48 39.6,48" fill="#ffffff"/>
+      <polygon points="57,47 58.4,51 62.6,51 59.2,53.4 60.5,57.4 57,55 53.5,57.4 54.8,53.4 51.4,51 55.6,51" fill="#ffffff"/>
+      <g transform="rotate(-17 40 122)">
+        <rect x="-18" y="76" width="116" height="9" fill="#d9232e"/>
+        <rect x="-18" y="85" width="116" height="9" fill="#f8fafc"/>
+        <rect x="-18" y="94" width="116" height="9" fill="#d9232e"/>
+        <rect x="-18" y="103" width="116" height="9" fill="#f8fafc"/>
+        <rect x="-18" y="112" width="116" height="9" fill="#d9232e"/>
+        <rect x="-18" y="121" width="116" height="9" fill="#f8fafc"/>
+        <rect x="-18" y="130" width="116" height="9" fill="#d9232e"/>
+        <rect x="-18" y="139" width="116" height="16" fill="#f8fafc"/>
       </g>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+      <text x="40" y="25.5" text-anchor="middle" font-size="6.4" font-weight="900" letter-spacing="0.8" fill="#ffffff">ULTRA</text>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
     `
   },
   {
     id: 'lemonade',
-    shortTag: 'LEMONADE',
+    line1: 'STRAWBERRY',
+    line2: 'LEMONADE',
     clawFill: '#dc2626',
     clawStroke: '#111111',
-    accent: '#1d4ed8',
-    renderBody: (uid) => `
-      <rect x="6" y="16" width="68" height="134" fill="#f8fafc"/>
-      <rect x="6" y="16" width="68" height="10" fill="#1d4ed8"/>
-      <path d="M6 126 Q40 116 74 126 L74 146 L6 146 Z" fill="#dc2626"/>
-      <path d="M6 136 Q40 128 74 136 L74 150 L6 150 Z" fill="#1d4ed8"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    renderArtwork: (uid) => `
+      <rect x="6" y="18" width="68" height="134" fill="#f8fafc"/>
+      <rect x="6" y="18" width="68" height="8" fill="#1d4ed8"/>
+      <text x="40" y="25" text-anchor="middle" font-size="5.6" font-weight="900" letter-spacing="0.4" fill="#ffffff">STRAWBERRY LEMONADE</text>
+      <path d="M6 124 Q24 116 40 123 Q56 130 74 121 L74 139 Q56 146 40 139 Q24 132 6 139 Z" fill="#dc2626"/>
+      <path d="M6 138 Q40 132 74 138 L74 152 L6 152 Z" fill="#1d4ed8"/>
+      <text x="40" y="133.5" text-anchor="middle" font-size="6.8" font-weight="900" letter-spacing="0.6" fill="#ffffff">JUICE MONSTER</text>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
     `
   },
   {
     id: 'grape',
-    shortTag: 'VOODOO GRAPE',
+    line1: 'JUICE',
+    line2: 'VOODOO GRAPE',
     clawFill: '#7e22ce',
     clawStroke: '#111111',
-    accent: '#a855f7',
-    renderBody: (uid) => `
-      <rect x="6" y="16" width="68" height="134" fill="#e6f032"/>
-      <path d="M6 132 L74 132 L74 150 L6 150 Z" fill="#7e22ce"/>
-      <circle cx="16" cy="141" r="3" fill="#ec4899"/>
-      <circle cx="32" cy="141" r="3" fill="#22d3ee"/>
-      <circle cx="48" cy="141" r="3" fill="#facc15"/>
-      <circle cx="64" cy="141" r="3" fill="#f97316"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    renderArtwork: (uid) => `
+      <rect x="6" y="18" width="68" height="134" fill="#e8f332"/>
+      <path d="M6 18 L74 18 L74 27 L6 27 Z" fill="#111111" opacity="0.14"/>
+      <text x="40" y="25" text-anchor="middle" font-size="5.8" font-weight="900" letter-spacing="0.5" fill="#111111">VOODOO GRAPE</text>
+      <circle cx="12" cy="82" r="5" fill="#f8fafc" opacity="0.55"/>
+      <circle cx="68" cy="76" r="4.5" fill="#ec4899" opacity="0.55"/>
+      <path d="M6 125 L74 125 L74 152 L6 152 Z" fill="#111111" opacity="0.88"/>
+      <text x="40" y="134" text-anchor="middle" font-size="6.8" font-weight="900" letter-spacing="0.6" fill="#c084fc">JUICE MONSTER</text>
+      <circle cx="17" cy="143" r="2.8" fill="#ec4899"/>
+      <circle cx="31" cy="143" r="2.8" fill="#22d3ee"/>
+      <circle cx="49" cy="143" r="2.8" fill="#facc15"/>
+      <circle cx="63" cy="143" r="2.8" fill="#f97316"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
     `
   },
   {
     id: 'dragon',
-    shortTag: 'DRAGON TEA',
+    line1: 'DRAGON TEA',
+    line2: 'LEMON',
     clawFill: '#92400e',
     clawStroke: '#291506',
-    accent: '#facc15',
-    renderBody: (uid) => `
-      <rect x="6" y="16" width="68" height="134" fill="#65a30d"/>
-      <path d="M12 108 Q24 84 40 94 Q56 104 68 82" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
-      <rect x="6" y="134" width="68" height="16" fill="#3f6212"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    renderArtwork: (uid) => `
+      <rect x="6" y="18" width="68" height="134" fill="#65a30d"/>
+      <text x="40" y="25.5" text-anchor="middle" font-size="6.4" font-weight="900" letter-spacing="0.7" fill="#fef08a">LEMON</text>
+      <!-- Контур дракона на заднем плане банки -->
+      <path d="M13 116 C12 96, 20 82, 34 86 C46 89, 54 104, 65 92 C69 87, 68 78, 62 76 C57 74, 54 79, 58 82" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+      <circle cx="61" cy="77" r="1.4" fill="#dc2626"/>
+      <rect x="6" y="126" width="68" height="26" fill="#365314"/>
+      <text x="40" y="135" text-anchor="middle" font-size="6.4" font-weight="900" letter-spacing="0.5" fill="#fef08a">MONSTER ENERGY</text>
+      <text x="40" y="144.5" text-anchor="middle" font-size="5.6" font-weight="800" letter-spacing="0.4" fill="#fde047">DRAGON TEA</text>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
     `
   },
   {
     id: 'pipeline',
-    shortTag: 'PIPELINE',
+    line1: 'JUICE',
+    line2: 'PIPELINE PUNCH',
     clawFill: '#fbcfe8',
     clawStroke: '#831843',
-    accent: '#ec4899',
-    renderBody: (uid) => `
-      <rect x="6" y="16" width="68" height="134" fill="#f472b6"/>
-      <rect x="6" y="132" width="68" height="18" fill="#db2777"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    renderArtwork: (uid) => `
+      <rect x="6" y="18" width="68" height="134" fill="#f472b6"/>
+      <text x="40" y="25.2" text-anchor="middle" font-size="5.6" font-weight="900" letter-spacing="0.5" fill="#ffffff">PIPELINE PUNCH</text>
+      <rect x="6" y="126" width="68" height="26" fill="#be185d"/>
+      <text x="40" y="135" text-anchor="middle" font-size="6.6" font-weight="900" letter-spacing="0.5" fill="#fbcfe8">JUICE MONSTER</text>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
     `
   },
   {
     id: 'mango',
-    shortTag: 'MANGO LOCO',
+    line1: 'JUICE',
+    line2: 'MANGO LOCO',
     clawFill: '#f59e0b',
     clawStroke: '#1e293b',
-    accent: '#0284c7',
-    renderBody: (uid) => `
-      <rect x="6" y="16" width="68" height="134" fill="#38bdf8"/>
-      <rect x="6" y="132" width="68" height="18" fill="#0284c7"/>
-      <circle cx="18" cy="141" r="2.5" fill="#fbbf24"/>
-      <circle cx="40" cy="141" r="2.5" fill="#f43f5e"/>
-      <circle cx="62" cy="141" r="2.5" fill="#34d399"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    renderArtwork: (uid) => `
+      <rect x="6" y="18" width="68" height="134" fill="#38bdf8"/>
+      <text x="40" y="25.2" text-anchor="middle" font-size="6" font-weight="900" letter-spacing="0.6" fill="#fef08a">MANGO LOCO</text>
+      <path d="M6 125 L74 125 L74 152 L6 152 Z" fill="#0369a1"/>
+      <text x="40" y="134.5" text-anchor="middle" font-size="6.6" font-weight="900" letter-spacing="0.5" fill="#fde047">JUICE MONSTER</text>
+      <circle cx="18" cy="144" r="2.6" fill="#fbbf24"/>
+      <circle cx="40" cy="144" r="2.6" fill="#fb7185"/>
+      <circle cx="62" cy="144" r="2.6" fill="#34d399"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
     `
   },
   {
     id: 'pacific',
-    shortTag: 'PACIFIC',
+    line1: 'JUICE',
+    line2: 'PACIFIC PUNCH',
     clawFill: '#dc2626',
     clawStroke: '#111111',
-    accent: '#b91c1c',
-    renderBody: (uid) => `
-      <rect x="6" y="16" width="68" height="134" fill="#fef3c7"/>
-      <rect x="6" y="132" width="68" height="18" fill="#991b1b"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
-      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    renderArtwork: (uid) => `
+      <rect x="6" y="18" width="68" height="134" fill="#fef3c7"/>
+      <text x="40" y="25.2" text-anchor="middle" font-size="5.6" font-weight="900" letter-spacing="0.5" fill="#b91c1c">PACIFIC PUNCH</text>
+      <path d="M6 125 L74 125 L74 152 L6 152 Z" fill="#991b1b"/>
+      <text x="40" y="134.5" text-anchor="middle" font-size="6.6" font-weight="900" letter-spacing="0.5" fill="#fef3c7">JUICE MONSTER</text>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="18" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
     `
   }
 ];
 
 function buildRealisticCanSvg(flavor, uid) {
   return `
-    <svg class="monster-can-svg" viewBox="0 0 80 168" xmlns="http://www.w3.org/2000/svg">
+    <svg class="monster-can-svg" viewBox="0 0 80 170" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <clipPath id="canBodyClip-${uid}">
-          <rect x="6" y="16" width="68" height="134" rx="5"/>
+          <rect x="6" y="18" width="68" height="134" rx="5"/>
         </clipPath>
         <linearGradient id="cylShade-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="rgba(0,0,0,0.28)"/>
-          <stop offset="22%" stop-color="rgba(0,0,0,0.02)"/>
-          <stop offset="55%" stop-color="rgba(255,255,255,0.08)"/>
-          <stop offset="85%" stop-color="rgba(0,0,0,0.14)"/>
-          <stop offset="100%" stop-color="rgba(0,0,0,0.34)"/>
+          <stop offset="0%" stop-color="rgba(0,0,0,0.34)"/>
+          <stop offset="18%" stop-color="rgba(0,0,0,0.04)"/>
+          <stop offset="52%" stop-color="rgba(255,255,255,0.06)"/>
+          <stop offset="84%" stop-color="rgba(0,0,0,0.16)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.38)"/>
         </linearGradient>
         <linearGradient id="cylHighlight-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-          <stop offset="26%" stop-color="rgba(255,255,255,0.42)"/>
-          <stop offset="34%" stop-color="rgba(255,255,255,0.08)"/>
+          <stop offset="22%" stop-color="rgba(255,255,255,0.48)"/>
+          <stop offset="30%" stop-color="rgba(255,255,255,0.12)"/>
           <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
         </linearGradient>
         <linearGradient id="metalRim-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#9ca3af"/>
-          <stop offset="28%" stop-color="#f3f4f6"/>
-          <stop offset="52%" stop-color="#d1d5db"/>
-          <stop offset="80%" stop-color="#f9fafb"/>
-          <stop offset="100%" stop-color="#6b7280"/>
+          <stop offset="0%" stop-color="#6b7280"/>
+          <stop offset="22%" stop-color="#f3f4f6"/>
+          <stop offset="48%" stop-color="#d1d5db"/>
+          <stop offset="76%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#4b5563"/>
+        </linearGradient>
+        <linearGradient id="silverClaw" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#e5e7eb"/>
+          <stop offset="100%" stop-color="#9ca3af"/>
         </linearGradient>
       </defs>
 
-      <rect x="8" y="3" width="64" height="14" rx="6" fill="url(#metalRim-${uid})" stroke="#4b5563" stroke-width="1"/>
-      <ellipse cx="40" cy="8" rx="24" ry="4" fill="#d1d5db" stroke="#6b7280" stroke-width="0.9"/>
-      <ellipse cx="40" cy="8" rx="11" ry="2.2" fill="#9ca3af"/>
-      <ellipse cx="36" cy="7.5" rx="5.5" ry="2" fill="#e5e7eb" stroke="#374151" stroke-width="0.8"/>
+      <!-- Верхний объёмный обод, крышка и ключ -->
+      <rect x="7" y="4" width="66" height="15" rx="6.5" fill="url(#metalRim-${uid})" stroke="#374151" stroke-width="1"/>
+      <ellipse cx="40" cy="9.5" rx="25" ry="4.5" fill="#d1d5db" stroke="#4b5563" stroke-width="0.9"/>
+      <ellipse cx="40" cy="9.5" rx="12" ry="2.4" fill="#9ca3af"/>
+      <ellipse cx="35.5" cy="9" rx="6" ry="2.1" fill="#f3f4f6" stroke="#374151" stroke-width="0.8"/>
+      <circle cx="33.5" cy="9" r="1.2" fill="#6b7280"/>
 
+      <!-- Основной корпус банки -->
       <g clip-path="url(#canBodyClip-${uid})">
-        ${flavor.renderBody(uid)}
+        ${flavor.renderArtwork(uid)}
 
-        <g transform="translate(18, 36) scale(0.42)" fill="${flavor.clawFill}" stroke="${flavor.clawStroke}" stroke-width="6.5" stroke-linejoin="round">
+        <!-- Фирменные рваные когти Monster по центру -->
+        <g transform="translate(17, 35) scale(0.43)" fill="${flavor.clawFill}" stroke="${flavor.clawStroke}" stroke-width="6.5" stroke-linejoin="round">
           <path d="M18 12 L34 24 L46 14 L56 30 L68 24 L62 48 L74 62 L62 78 L68 98 L56 118 L62 142 L48 166 L54 192 L44 220 L50 248 L40 278 L34 252 L38 222 L30 194 L36 166 L28 140 L34 114 L24 90 L32 66 L18 46 L26 30 Z"/>
           <path d="M78 8 L98 22 L114 8 L128 24 L144 18 L134 44 L148 62 L134 82 L142 106 L128 132 L136 160 L122 190 L128 220 L116 252 L122 282 L110 256 L114 220 L104 190 L110 158 L100 128 L108 100 L96 74 L106 48 L88 28 Z"/>
           <path d="M148 16 L166 30 L180 20 L190 38 L200 34 L190 58 L200 78 L186 100 L194 124 L180 152 L186 180 L174 210 L180 240 L168 220 L172 188 L162 158 L168 128 L158 100 L166 74 L154 50 L162 32 Z"/>
         </g>
-
-        <text x="40" y="128" text-anchor="middle" font-size="6.2" font-weight="900" letter-spacing="0.5" fill="#ffffff" stroke="#111111" stroke-width="1.6" paint-order="stroke">${flavor.shortTag}</text>
       </g>
 
-      <rect x="8" y="149" width="64" height="13" rx="5" fill="url(#metalRim-${uid})" stroke="#4b5563" stroke-width="1"/>
-      <line x1="12" y1="158" x2="68" y2="158" stroke="#6b7280" stroke-width="1.2"/>
+      <!-- Нижний металлический обод -->
+      <rect x="7" y="151" width="66" height="14" rx="6" fill="url(#metalRim-${uid})" stroke="#374151" stroke-width="1"/>
+      <line x1="11" y1="160.5" x2="69" y2="160.5" stroke="#4b5563" stroke-width="1.2"/>
     </svg>
   `;
 }
@@ -357,12 +385,12 @@ function initFallingCans() {
     const uid = `${flavor.id}-${i}`;
     const leftPct = ((i + 0.5) / count) * 100 + ((i % 2 === 0 ? -1 : 1) * 1.4);
     const clampedLeft = Math.max(2, Math.min(91, leftPct));
-    const size = 42 + ((i * 7) % 18);
+    const size = 44 + ((i * 7) % 18);
     const duration = 11 + ((i * 3) % 8);
     const delay = -((i * 1.7) % duration);
     const tilt = ((i % 5) - 2) * 8;
     const drift = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 4) * 6));
-    const opacity = currentTheme === 'dark' ? 0.2 : 0.24;
+    const opacity = currentTheme === 'dark' ? 0.21 : 0.25;
 
     const el = document.createElement('div');
     el.className = 'falling-can';
@@ -388,7 +416,7 @@ function initFallingCans() {
 }
 
 function updateCansOpacityForTheme(theme) {
-  const opacity = theme === 'dark' ? '0.2' : '0.24';
+  const opacity = theme === 'dark' ? '0.21' : '0.25';
   document.querySelectorAll('.falling-can').forEach(can => {
     can.style.setProperty('--can-opacity', opacity);
   });
