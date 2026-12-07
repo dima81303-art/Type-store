@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0d10">
+  <meta name="theme-color" content="#f5f6f2">
   <meta name="description" content="TYPE SHOP — дизайнерские мини-холодильники и лимитированные коллекции.">
   <title>TYPE SHOP — мини-холодильники с характером</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,23 +13,24 @@
   <script src="config.js"></script>
   <script src="products.js"></script>
 </head>
-<body id="top" class="theme-dark">
-  <!-- Decorative real-can artwork, cut from the collector references supplied by the owner. -->
+<body id="top" class="theme-light">
+  <!-- Лимитированные и оригинальные банки Monster по левому и правому краям экрана -->
   <div class="monster-rain" aria-label="Коллекционные банки Monster Energy">
     <div class="monster-rain-rail monster-rain-left">
-      <div class="monster-can can-a" aria-label="Monster Ultra Red White Blue"><img src="assets/monster-cans/independence.png" alt=""></div>
+      <div class="monster-can can-a" aria-label="Monster Ultra Red White & Blue"><img src="assets/monster-cans/independence.png" alt=""></div>
       <div class="monster-can can-b" aria-label="Monster Juice Strawberry Lemonade"><img src="assets/monster-cans/strawberry.png" alt=""></div>
-      <div class="monster-can can-c" aria-label="Monster Juice Voodoo Grape"><img src="assets/monster-cans/voodoo.png" alt=""></div>
-      <div class="monster-can can-d" aria-label="Monster Dragon Tea"><img src="assets/monster-cans/dragon-tea.png" alt=""></div>
+      <div class="monster-can can-c" aria-label="Monster Juice Mango Loco & Punch"><img src="assets/monster-cans/voodoo.png" alt=""></div>
+      <div class="monster-can can-d" aria-label="Monster Dragon Tea Limited"><img src="assets/monster-cans/dragon-tea.png" alt=""></div>
     </div>
     <div class="monster-rain-rail monster-rain-right">
-      <div class="monster-can can-e" aria-label="Monster Dragon Tea"><img src="assets/monster-cans/dragon-tea.png" alt=""></div>
-      <div class="monster-can can-f" aria-label="Monster Juice Voodoo Grape"><img src="assets/monster-cans/voodoo.png" alt=""></div>
-      <div class="monster-can can-g" aria-label="Monster Ultra Red White Blue"><img src="assets/monster-cans/independence.png" alt=""></div>
+      <div class="monster-can can-e" aria-label="Monster Dragon Tea Limited"><img src="assets/monster-cans/dragon-tea.png" alt=""></div>
+      <div class="monster-can can-f" aria-label="Monster Juice Pipeline & Pacific"><img src="assets/monster-cans/voodoo.png" alt=""></div>
+      <div class="monster-can can-g" aria-label="Monster Ultra Red White & Blue"><img src="assets/monster-cans/independence.png" alt=""></div>
       <div class="monster-can can-h" aria-label="Monster Juice Strawberry Lemonade"><img src="assets/monster-cans/strawberry.png" alt=""></div>
     </div>
   </div>
 
+  <!-- Заставка с новым логотипом TYPE SHOP -->
   <div class="brand-intro" id="brandIntro" aria-label="TYPE SHOP — загрузка магазина">
     <div class="brand-intro-logo brand-logo-svg" aria-hidden="true">
       <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -38,7 +39,7 @@
       </svg>
     </div>
     <span class="brand-intro-name">TYPE SHOP</span>
-    <span class="brand-intro-caption">MINI FRIDGES &amp; OBJECTS</span>
+    <span class="brand-intro-caption">DESIGN OBJECTS &amp; LIMITED</span>
   </div>
 
   <header class="topbar">
@@ -55,19 +56,36 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-visual">
-        <span class="hero-index">TYPE SHOP / COLLECTION 01</span>
-        <img src="assets/coffee-main.png" alt="Мини-холодильник Coffee Edition с деревянной отделкой" fetchpriority="high">
-        <span class="hero-edition">DESIGN OBJECTS</span>
-      </div>
+    <!-- Дизайнерский первый экран без огромного холодильника в упор -->
+    <section class="hero hero-editorial" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <span class="eyebrow">НЕОБЫЧНАЯ ТЕХНИКА ДЛЯ ТВОЕГО ПРОСТРАНСТВА</span>
-        <h1 id="heroTitle">Дизайн, который<br>охлаждает<span>.</span></h1>
-        <p>Три авторских оформления мини-холодильника. Выбирай настроение — от тёплого дерева до чистого чёрного и праздничной зимней графики.</p>
-        <button class="primary" id="goCatalog" type="button">Выбрать дизайн <span aria-hidden="true">↘</span></button>
+        <span class="eyebrow">TYPE SHOP / COLLECTION 01 — ЛИМИТИРОВАННАЯ СЕРИЯ</span>
+        <h1 id="heroTitle">Дизайнерские объекты<br>с ледяным характером<span>.</span></h1>
+        <p>Собираем эстетику редких банок, кастомных деталей и компактной техники для интерьера, студии или личной полки.</p>
+        <div class="hero-actions">
+          <button class="primary" id="goCatalog" type="button">Смотреть коллекции <span aria-hidden="true">↘</span></button>
+          <span class="hero-subnote">Светлая студийная подача • Под заказ в Telegram</span>
+        </div>
       </div>
-      <div class="hero-bottomline"><span>01 — 03</span><span>ЛИМИТИРОВАННЫЕ ДИЗАЙНЫ</span></div>
+      <div class="hero-showcase" aria-hidden="true">
+        <div class="showcase-card showcase-card--main">
+          <span class="showcase-label">LIMITED CANS &amp; OBJECTS</span>
+          <div class="showcase-cans">
+            <img src="assets/monster-cans/independence.png" alt="">
+            <img src="assets/monster-cans/strawberry.png" alt="">
+            <img src="assets/monster-cans/voodoo.png" alt="">
+          </div>
+          <span class="showcase-caption">Редкие вкусы и фирменный стиль по краям экрана</span>
+        </div>
+        <div class="showcase-card showcase-card--mini">
+          <img src="assets/coffee-main.png" alt="">
+          <div>
+            <b>Custom Edition</b>
+            <small>Компактный формат для пространства</small>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottomline"><span>01 — 03</span><span>АВТОРСКИЕ ОФОРМЛЕНИЯ</span></div>
     </section>
 
     <section class="collections-section" aria-label="Коллекции">
