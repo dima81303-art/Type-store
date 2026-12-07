@@ -1,8 +1,8 @@
 // НАСТРОЙКИ TYPE SHOP
 const SHOP_CONFIG = {
   name: 'TYPE SHOP',
-  botUrl: 'https://t.me/TupeShopapp_app',
-  telegram: 'https://t.me/mediummi', // Личный контакт для вкладки «Контакты» и заказа
+  botUrl: 'https://t.me/TupeShopapp_app', // Для запуска бота
+  telegram: 'https://t.me/mediummi',      // Твой личный контакт для заказов
   currency: '₸',
   hero: {
     eyebrow: 'TYPE SHOP / COLLECTION 01',
