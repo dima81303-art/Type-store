@@ -1,7 +1,8 @@
 // НАСТРОЙКИ TYPE SHOP
 const SHOP_CONFIG = {
   name: 'TYPE SHOP',
-  telegram: 'https://t.me/TupeShopapp_app',
+  botUrl: 'https://t.me/TupeShopapp_app',
+  telegram: 'https://t.me/mediummi', // Личный контакт для вкладки «Контакты» и заказа
   currency: '₸',
   hero: {
     eyebrow: 'TYPE SHOP / COLLECTION 01',
@@ -10,8 +11,7 @@ const SHOP_CONFIG = {
   },
   contacts: {
     phone: '',
-    email: '',
-    manager: 'https://t.me/mediummi'
+    email: ''
   },
   delivery: 'Условия и сроки доставки уточняйте в Telegram.',
   payment: 'Способы оплаты согласовываются при оформлении заказа.'
