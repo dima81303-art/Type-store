@@ -31,7 +31,7 @@ body {
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; cursor: pointer; }
 
-/* Банки Monster на заднем фоне текста и карточек холодильников */
+/* Банки Monster на заднем фоне текста и карточек */
 .monster-bg-layer {
   position: fixed;
   inset: 0;
@@ -57,7 +57,6 @@ button { font: inherit; cursor: pointer; }
 .bg-can-5 { top: 77%; right: -20px; transform: rotate(20deg); }
 .bg-can-6 { top: 88%; left: -14px; transform: rotate(-14deg); }
 
-/* Контент поверх фоновых банок */
 .topbar,
 main,
 footer,
@@ -288,10 +287,10 @@ footer { padding: 20px 16px 24px; text-align: center; background: rgba(250, 251,
 .bottom-nav a span, .bottom-nav button span { font-size: 18px; }
 .bottom-nav .selected { color: var(--ink); }
 
-/* Модалка */
+/* Модалки */
 .modal-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(13, 16, 13, 0.75); backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .2s; }
 .modal-backdrop.open { opacity: 1; visibility: visible; }
-.product-modal { width: 100%; max-height: 90dvh; overflow: auto; background: #fff; border-radius: 20px 20px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.product-modal { position: relative; width: 100%; max-height: 90dvh; overflow: auto; background: #fff; border-radius: 20px 20px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 .close-modal { position: absolute; top: 10px; right: 10px; z-index: 5; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #11140f; color: #fff; font-size: 20px; }
 
 .gallery { height: 260px; position: relative; background: #f0f2ec; display: flex; align-items: center; justify-content: center; }
@@ -311,6 +310,38 @@ footer { padding: 20px 16px 24px; text-align: center; background: rgba(250, 251,
 .modal-info > p { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 0 0 14px; }
 .meta-row { display: flex; justify-content: space-between; border-top: 1px solid #eceee8; padding: 10px 0; font-size: 10px; }
 .modal-bottom { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+
+/* Окошко контактов и заказа */
+.contact-backdrop { z-index: 50; }
+.contact-modal {
+  position: relative;
+  width: min(100%, 460px);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 20px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+.contact-modal h2 { font-size: 26px; letter-spacing: -.045em; margin: 8px 0 8px; font-weight: 900; }
+.contact-modal-sub { font-size: 12px; line-height: 1.55; color: var(--muted); margin: 0 0 16px; }
+.contact-box { background: #f5f6f2; border: 1px solid #e5e7e0; border-radius: 16px; padding: 12px 14px; margin-bottom: 18px; }
+.contact-box-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 11px; }
+.contact-box-row + .contact-box-row { border-top: 1px solid #e6e8e1; }
+.contact-box-row span { color: var(--muted); }
+.contact-box-row strong { color: var(--ink); font-weight: 800; }
+.contact-modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.contact-tg-link { width: 100%; justify-content: space-between; text-decoration: none; }
+.secondary-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid #dfe2d8;
+  background: #fff;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+.contact-copy-status { display: block; margin-top: 12px; text-align: center; color: var(--muted); font-size: 10px; }
 
 /* Заставка */
 .brand-intro { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: var(--paper); transition: opacity .4s; }
@@ -334,4 +365,9 @@ footer { padding: 20px 16px 24px; text-align: center; background: rgba(250, 251,
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bg-can { width: clamp(110px, 12vw, 175px); opacity: 0.2; }
   .bottom-nav { display: none; }
+  .modal-backdrop { align-items: center; padding: 20px; }
+  .product-modal, .contact-modal { border-radius: 24px; }
+  .product-modal { max-height: 90dvh; }
+  .contact-modal { padding: 26px 24px 24px; }
+  .gallery { height: 390px; }
 }
