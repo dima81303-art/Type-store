@@ -13,7 +13,13 @@ function contact(product = null) {
     alert('Контакт менеджера ещё не настроен. Укажи Telegram-ссылку в config.js в поле SHOP_CONFIG.telegram.');
     return;
   }
-  const url = SHOP.telegram;
+  const baseUrl = SHOP.telegram.trim();
+  const message = product?.name
+    ? `Здравствуйте! Хочу узнать подробности по модели: ${product.name}`
+    : 'Здравствуйте! Хочу обсудить заказ в TYPE SHOP.';
+  const sep = baseUrl.includes('?') ? '&' : '?';
+  const url = `${baseUrl}${sep}text=${encodeURIComponent(message)}`;
+
   if (window.Telegram?.WebApp?.openTelegramLink) Telegram.WebApp.openTelegramLink(url);
   else window.open(url, '_blank', 'noopener,noreferrer');
 }
@@ -29,8 +35,11 @@ function formatPrice(product) {
 }
 
 function renderProducts() {
-  const products = SHOP.products.filter(p => p.active !== false && (currentFilter === 'all' || p.category === currentFilter)).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
-  $('#count').textContent = `${String(products.length).padStart(2,'0')} МОДЕЛИ`;
+  const products = SHOP.products
+    .filter(p => p.active !== false && (currentFilter === 'all' || p.category === currentFilter))
+    .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+
+  $('#count').textContent = `${String(products.length).padStart(2, '0')} МОДЕЛИ`;
   $('#productGrid').innerHTML = products.map(p => `
     <article class="product-card product-${p.id}">
       <button class="card-image" data-open="${p.id}" type="button" aria-label="Открыть ${p.name}">
@@ -38,14 +47,17 @@ function renderProducts() {
         <span class="badge">${p.badge}</span>
       </button>
       <div class="card-body">
-        <div class="card-meta"><span>${p.tag}</span><span>TYPE / 0${SHOP.products.indexOf(p)+1}</span></div>
+        <div class="card-meta"><span>${p.tag}</span><span>TYPE / 0${SHOP.products.indexOf(p) + 1}</span></div>
         <h3>${p.name}</h3><p>${p.subtitle}</p>
         <div class="card-tags">${p.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
         <div class="card-foot"><span class="price">${formatPrice(p)}</span>
         <button class="details-btn" data-open="${p.id}" type="button">Подробнее <span>↗</span></button></div>
       </div>
     </article>`).join('');
-  document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openProduct(button.dataset.open)));
+
+  document.querySelectorAll('[data-open]').forEach(button => {
+    button.addEventListener('click', () => openProduct(button.dataset.open));
+  });
 }
 
 function openProduct(id) {
@@ -73,7 +85,7 @@ function renderGallery() {
   const product = activeProduct;
   $('#modalImage').src = product.images[activeImage];
   $('#modalImage').alt = `${product.name}, фото ${activeImage + 1}`;
-  $('#galleryCounter').textContent = `${String(activeImage+1).padStart(2,'0')} / ${String(product.images.length).padStart(2,'0')}`;
+  $('#galleryCounter').textContent = `${String(activeImage + 1).padStart(2, '0')} / ${String(product.images.length).padStart(2, '0')}`;
   $('#thumbs').innerHTML = product.images.map((src, index) => `
     <button class="${index === activeImage ? 'active' : ''}" data-thumb="${index}" type="button" aria-label="Фото ${index + 1}" aria-pressed="${index === activeImage}">
       <img src="${src}" alt="" loading="lazy" decoding="async">
@@ -111,8 +123,10 @@ document.querySelectorAll('.collection-chip').forEach(button => button.addEventL
   renderProducts();
 }));
 
-$('#goCatalog').addEventListener('click', () => $('#catalog').scrollIntoView({behavior:'smooth',block:'start'}));
-['#contactTop','#contactBottom','#contactNav','#modalContact'].forEach(selector => $(selector).addEventListener('click', () => contact(activeProduct)));
+$('#goCatalog').addEventListener('click', () => $('#catalog').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+['#contactTop', '#contactBottom', '#contactNav', '#modalContact'].forEach(selector => {
+  $(selector).addEventListener('click', () => contact(activeProduct));
+});
 $('#closeModal').addEventListener('click', closeModal);
 $('#prevImage').addEventListener('click', () => stepImage(-1));
 $('#nextImage').addEventListener('click', () => stepImage(1));
@@ -124,25 +138,24 @@ document.addEventListener('keydown', event => {
 });
 
 let touchStartX = 0;
-$('#modalImage').addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, {passive:true});
+$('#modalImage').addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
 $('#modalImage').addEventListener('touchend', event => {
   const diff = event.changedTouches[0].screenX - touchStartX;
   if (Math.abs(diff) > 45) stepImage(diff < 0 ? 1 : -1);
-}, {passive:true});
+}, { passive: true });
 
-// Telegram Mini App: expand the viewport and match the white storefront theme.
+// Telegram Mini App: expand the viewport and match the light storefront theme.
 if (window.Telegram?.WebApp) {
   Telegram.WebApp.ready();
   Telegram.WebApp.expand();
   try {
-    Telegram.WebApp.setHeaderColor('#ffffff');
-    Telegram.WebApp.setBackgroundColor('#ffffff');
+    Telegram.WebApp.setHeaderColor('#fafbf8');
+    Telegram.WebApp.setBackgroundColor('#fafbf8');
     Telegram.WebApp.enableClosingConfirmation?.();
   } catch (_) {}
 }
 
 renderProducts();
-
 
 // Brand intro: keep the logo on screen for 3.5 seconds, then reveal the shop.
 (() => {
