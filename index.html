@@ -26,11 +26,8 @@
         <svg class="us-claw-svg" width="112" height="146" viewBox="0 0 240 310" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <clipPath id="clawClipIntro">
-              <!-- Левый коготь -->
               <path d="M22 14 L42 28 L56 18 L68 35 L82 28 L76 54 L88 68 L74 84 L82 104 L68 124 L75 148 L60 172 L67 198 L54 226 L62 254 L52 286 L44 260 L48 228 L39 200 L46 170 L36 144 L43 116 L32 92 L41 66 L26 46 L34 30 Z"/>
-              <!-- Средний коготь -->
               <path d="M92 10 L114 24 L132 8 L148 26 L166 20 L156 48 L170 66 L154 88 L164 114 L148 142 L156 172 L140 204 L148 236 L134 270 L141 302 L128 274 L131 236 L120 204 L128 170 L116 138 L124 108 L112 80 L122 52 L102 32 Z"/>
-              <!-- Правый коготь -->
               <path d="M172 18 L192 32 L208 22 L218 42 L228 38 L218 64 L228 84 L214 108 L222 134 L208 164 L215 194 L202 228 L208 262 L196 240 L199 206 L189 174 L196 142 L185 112 L193 84 L180 58 L188 38 Z"/>
             </clipPath>
             <linearGradient id="glareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -43,7 +40,6 @@
           </defs>
 
           <g clip-path="url(#clawClipIntro)">
-            <!-- Синий фон со звёздами вверху -->
             <rect x="0" y="0" width="240" height="145" fill="#102b72"/>
             <g fill="#ffffff">
               <polygon points="48,38 51,45 59,45 53,50 55,57 48,53 41,57 43,50 37,45 45,45"/>
@@ -55,7 +51,6 @@
               <polygon points="134,116 137,123 145,123 139,128 141,135 134,131 127,135 129,128 123,123 131,123"/>
             </g>
 
-            <!-- Диагональные красно-белые полосы снизу -->
             <g transform="rotate(-24 120 220)">
               <rect x="-80" y="130" width="400" height="18" fill="#d61f2c"/>
               <rect x="-80" y="148" width="400" height="18" fill="#ffffff"/>
@@ -68,11 +63,9 @@
               <rect x="-80" y="274" width="400" height="26" fill="#d61f2c"/>
             </g>
 
-            <!-- Бегущий блик света -->
             <rect class="glare-rect" x="-240" y="0" width="480" height="310" fill="url(#glareGrad)"/>
           </g>
 
-          <!-- Чёрный чёткий контур когтей как на 2-м фото -->
           <g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round">
             <path d="M22 14 L42 28 L56 18 L68 35 L82 28 L76 54 L88 68 L74 84 L82 104 L68 124 L75 148 L60 172 L67 198 L54 226 L62 254 L52 286 L44 260 L48 228 L39 200 L46 170 L36 144 L43 116 L32 92 L41 66 L26 46 L34 30 Z"/>
             <path d="M92 10 L114 24 L132 8 L148 26 L166 20 L156 48 L170 66 L154 88 L164 114 L148 142 L156 172 L140 204 L148 236 L134 270 L141 302 L128 274 L131 236 L120 204 L128 170 L116 138 L124 108 L112 80 L122 52 L102 32 Z"/>
@@ -86,7 +79,7 @@
     <span class="brand-intro-caption">NEW YEAR DROP</span>
   </div>
 
-  <!-- Шапка: слева когти как на 2-м фото без фона, справа 3 полоски -->
+  <!-- Шапка: слева когти Monster без фона, справа 3 полоски -->
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TYPE SHOP — главная">
       <span class="monster-logo" aria-hidden="true">
@@ -140,6 +133,7 @@
     </button>
   </header>
 
+  <!-- Чёрная бегущая строка с красными буквами -->
   <div class="ny-marquee" role="region" aria-label="Новогодняя скидка">
     <div class="ny-marquee-track">
       <span>НОВОГОДНЯЯ СКИДКА -25% • УСПЕЙ ДО НОВОГО ГОДА • TYPE SHOP •</span>
@@ -149,6 +143,7 @@
     </div>
   </div>
 
+  <!-- Выпадающее меню по трём полоскам -->
   <div class="drawer-backdrop" id="menuDrawer" aria-hidden="true">
     <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Меню магазина">
       <div class="drawer-head">
@@ -168,6 +163,10 @@
         <button class="drawer-item" id="drawerContactsBtn" type="button">
           <span>Контакты (@mediummi)</span>
           <em>↗</em>
+        </button>
+        <button class="drawer-item" id="drawerThemeBtn" type="button">
+          <span>Тема оформления</span>
+          <em id="themeStateBadge">Светлая</em>
         </button>
       </nav>
 
@@ -189,6 +188,7 @@
     </section>
   </main>
 
+  <!-- Модальное окно товара -->
   <div class="modal-backdrop" id="productModal" aria-hidden="true">
     <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
       <button class="modal-x" id="closeProductModal" type="button" aria-label="Закрыть">×</button>
@@ -210,6 +210,7 @@
     </article>
   </div>
 
+  <!-- Модальное окно контактов (@mediummi) -->
   <div class="modal-backdrop" id="contactModal" aria-hidden="true">
     <article class="modal-card contact-card" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
       <button class="modal-x" id="closeContactModal" type="button" aria-label="Закрыть">×</button>
