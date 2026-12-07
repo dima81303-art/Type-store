@@ -1,59 +1,73 @@
-(() => {
-  const hideIntro = () => {
-    const intro = document.getElementById('brandIntro');
-    if (!intro) return;
-    intro.classList.add('is-hidden');
-    setTimeout(() => intro.remove(), 400);
-  };
-  setTimeout(hideIntro, 1100);
-  window.addEventListener('load', () => setTimeout(hideIntro, 600));
-})();
 const FALLBACK_PRODUCTS = [
   {
-    id: 'ny-box',
-    name: 'NEW YEAR BOX',
-    subtitle: 'Новогодний дроп со скидкой',
-    description: 'Лимитированный праздничный комплект от TYPE SHOP. Уточняй детали и наличие напрямую в @mediummi.',
-    category: 'box',
-    badge: 'СКИДКА -25%',
-    price: 24990,
-    oldPrice: 33990,
-    currency: '₸',
-    images: ['assets/coffee-main.png']
-  },
-  {
-    id: 'coffee-fridge',
+    id: 'coffee-edition',
     name: 'COFFEE EDITION',
-    subtitle: 'Тёплое дерево и компактный формат',
-    description: 'Стильный объект для комнаты, студии или рабочего стола с акцентной отделкой.',
-    category: 'fridge',
-    badge: 'NEW YEAR SALE',
-    price: 39990,
-    oldPrice: 49990,
+    subtitle: 'Тёплая древесная отделка и кофейный характер.',
+    description: 'Дизайн №1: кофейная тема и акцентная отделка. Уточняй детали и наличие у @mediummi.',
+    category: 'seasonal',
+    badge: 'ДИЗАЙН 01',
+    price: null,
+    oldPrice: null,
     currency: '₸',
     images: ['assets/coffee-main.png']
   },
   {
     id: 'classic-edition',
-    name: 'CLASSIC DROP',
-    subtitle: 'Чистый дизайн для коллекции',
-    description: 'Минималистичная модель в духе линейки TYPE SHOP. Оформление и отправка согласуются лично.',
+    name: 'CLASSIC EDITION',
+    subtitle: 'Чёрный корпус и фирменный акцент.',
+    description: 'Дизайн №2: строгий контрастный корпус в духе линейки TYPE SHOP.',
     category: 'limited',
-    badge: 'LIMITED',
-    price: 34990,
-    oldPrice: 42990,
+    badge: 'ДИЗАЙН 02',
+    price: null,
+    oldPrice: null,
     currency: '₸',
     images: []
   },
   {
-    id: 'monster-pack',
-    name: 'MONSTER PACK',
-    subtitle: 'К новогоднему столу и полке',
-    description: 'Специальная подборка к праздникам. Напиши @mediummi для бронирования.',
-    category: 'box',
-    badge: 'HOT',
-    price: 19990,
-    oldPrice: 25990,
+    id: 'christmas-edition',
+    name: 'CHRISTMAS EDITION',
+    subtitle: 'Зимняя графика в белом, красном и зелёном цветах.',
+    description: 'Дизайн №3: сезонный новогодний дроп с праздничными акцентами.',
+    category: 'seasonal',
+    badge: 'ДИЗАЙН 03',
+    price: null,
+    oldPrice: null,
+    currency: '₸',
+    images: []
+  },
+  {
+    id: 'usa-claw-edition',
+    name: 'USA CLAW DESIGN',
+    subtitle: 'Новый дизайн №4 — звёзды и полосы в когтях.',
+    description: 'Новый дизайн №4: американский мотив с чётким силуэтом и контрастом.',
+    category: 'limited',
+    badge: 'НОВЫЙ 04',
+    price: null,
+    oldPrice: null,
+    currency: '₸',
+    images: []
+  },
+  {
+    id: 'frost-mint-edition',
+    name: 'FROST MINT DESIGN',
+    subtitle: 'Новый дизайн №5 — ледяной мятный концепт.',
+    description: 'Новый дизайн №5: свежий зимний вариант под интерьер и полку.',
+    category: 'seasonal',
+    badge: 'НОВЫЙ 05',
+    price: null,
+    oldPrice: null,
+    currency: '₸',
+    images: []
+  },
+  {
+    id: 'midnight-claw-edition',
+    name: 'MIDNIGHT DROP DESIGN',
+    subtitle: 'Новый дизайн №6 — ночной лимитированный концепт.',
+    description: 'Новый дизайн №6: тёмно-красный акцент к новогоднему релизу.',
+    category: 'limited',
+    badge: 'НОВЫЙ 06',
+    price: null,
+    oldPrice: null,
     currency: '₸',
     images: []
   }
@@ -79,6 +93,89 @@ try {
   favorites = JSON.parse(localStorage.getItem('typeshop_fav') || '[]');
   cart = JSON.parse(localStorage.getItem('typeshop_cart') || '[]');
 } catch (_) {}
+
+// Салюты в американском стиле (красные, белые, синие)
+function startFireworks() {
+  const canvas = document.getElementById('fireworksCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const colors = ['#ef233c', '#ffffff', '#1d3f8f'];
+  let particles = [];
+
+  function createBurst(x, y) {
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 / count) * i;
+      const speed = 2 + Math.random() * 4;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1,
+        life: 0.015 + Math.random() * 0.02
+      });
+    }
+  }
+
+  // Запуск залпов по таймеру в первые 4 секунды
+  const timer1 = setTimeout(() => createBurst(width * 0.3, height * 0.35), 400);
+  const timer2 = setTimeout(() => createBurst(width * 0.7, height * 0.3), 900);
+  const timer3 = setTimeout(() => createBurst(width * 0.5, height * 0.25), 1600);
+  const timer4 = setTimeout(() => createBurst(width * 0.25, height * 0.45), 2300);
+  const timer5 = setTimeout(() => createBurst(width * 0.75, height * 0.4), 3000);
+
+  let animId;
+  function loop() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach((p, index) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= p.life;
+      if (p.alpha <= 0) {
+        particles.splice(index, 1);
+      } else {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    });
+    animId = requestAnimationFrame(loop);
+  }
+  loop();
+
+  return () => {
+    clearTimeout(timer1); clearTimeout(timer2); clearTimeout(timer3); clearTimeout(timer4); clearTimeout(timer5);
+    cancelAnimationFrame(animId);
+  };
+}
+
+// Ровно 5 секунд на заставку
+function initIntro() {
+  const intro = document.getElementById('brandIntro');
+  if (!intro) return;
+  const stopFireworks = startFireworks();
+  const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1500 : 5000;
+  setTimeout(() => {
+    intro.classList.add('is-hidden');
+    setTimeout(() => {
+      intro.remove();
+      if (stopFireworks) stopFireworks();
+    }, 550);
+  }, delay);
+}
 
 function saveState() {
   try {
@@ -152,8 +249,8 @@ function renderGrid() {
     const isFav = favorites.includes(p.id);
     const imgSrc = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
     const visualHtml = imgSrc
-      ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'item-fallback-art',textContent:'TYPE SHOP'}))">`
-      : `<div class="item-fallback-art">TYPE SHOP</div>`;
+      ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'item-fallback-art',textContent:'${p.name}'}))">`
+      : `<div class="item-fallback-art">${p.name}</div>`;
 
     return `
       <article class="item-card">
@@ -205,8 +302,8 @@ function openProductModal(id) {
   if ($('#pmVisual')) {
     const imgSrc = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
     $('#pmVisual').innerHTML = imgSrc
-      ? `<img src="${imgSrc}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'item-fallback-art',textContent:'TYPE SHOP'}))">`
-      : `<div class="item-fallback-art">TYPE SHOP</div>`;
+      ? `<img src="${imgSrc}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'item-fallback-art',textContent:'${p.name}'}))">`
+      : `<div class="item-fallback-art">${p.name}</div>`;
   }
 
   syncProductModalButtons();
@@ -287,6 +384,7 @@ function renderDrawerTab(tab) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initIntro();
   updateBadges();
   renderGrid();
 
