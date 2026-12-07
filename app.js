@@ -1,3 +1,12 @@
+const DEFAULT_FRIDGE_SPECS = [
+  { label: 'Тип управления', value: 'механическое' },
+  { label: 'Объём камеры', value: '81 л' },
+  { label: 'Количество полок', value: '3 шт.' },
+  { label: 'Габариты (В×Ш×Г)', value: '68 × 44.5 × 50 см' },
+  { label: 'Открытие дверцы', value: 'направо' },
+  { label: 'Энергопотребление', value: 'класс A+' }
+];
+
 const FALLBACK_PRODUCTS = [
   {
     id: 'christmas-edition',
@@ -9,7 +18,8 @@ const FALLBACK_PRODUCTS = [
     price: null,
     oldPrice: null,
     currency: '₸',
-    images: ['assets/christmas-main.png', 'assets/coffee-main.png']
+    images: ['assets/christmas-main.png', 'assets/coffee-main.png'],
+    specs: DEFAULT_FRIDGE_SPECS
   },
   {
     id: 'coffee-edition',
@@ -21,7 +31,8 @@ const FALLBACK_PRODUCTS = [
     price: null,
     oldPrice: null,
     currency: '₸',
-    images: ['assets/coffee-main.png']
+    images: ['assets/coffee-main.png'],
+    specs: DEFAULT_FRIDGE_SPECS
   },
   {
     id: 'classic-edition',
@@ -33,7 +44,8 @@ const FALLBACK_PRODUCTS = [
     price: null,
     oldPrice: null,
     currency: '₸',
-    images: []
+    images: [],
+    specs: DEFAULT_FRIDGE_SPECS
   },
   {
     id: 'usa-claw-edition',
@@ -45,7 +57,8 @@ const FALLBACK_PRODUCTS = [
     price: null,
     oldPrice: null,
     currency: '₸',
-    images: []
+    images: [],
+    specs: DEFAULT_FRIDGE_SPECS
   },
   {
     id: 'frost-mint-edition',
@@ -57,7 +70,8 @@ const FALLBACK_PRODUCTS = [
     price: null,
     oldPrice: null,
     currency: '₸',
-    images: []
+    images: [],
+    specs: DEFAULT_FRIDGE_SPECS
   },
   {
     id: 'midnight-claw-edition',
@@ -69,7 +83,8 @@ const FALLBACK_PRODUCTS = [
     price: null,
     oldPrice: null,
     currency: '₸',
-    images: []
+    images: [],
+    specs: DEFAULT_FRIDGE_SPECS
   }
 ];
 
@@ -221,29 +236,23 @@ function buildRealisticCanSvg(flavor, uid) {
         </linearGradient>
       </defs>
 
-      <!-- Верхний металлический обод и крышка -->
       <rect x="8" y="3" width="64" height="14" rx="6" fill="url(#metalRim-${uid})" stroke="#4b5563" stroke-width="1"/>
       <ellipse cx="40" cy="8" rx="24" ry="4" fill="#d1d5db" stroke="#6b7280" stroke-width="0.9"/>
       <ellipse cx="40" cy="8" rx="11" ry="2.2" fill="#9ca3af"/>
-      <!-- Ключ открывашки -->
       <ellipse cx="36" cy="7.5" rx="5.5" ry="2" fill="#e5e7eb" stroke="#374151" stroke-width="0.8"/>
 
-      <!-- Тело банки -->
       <g clip-path="url(#canBodyClip-${uid})">
         ${flavor.renderBody(uid)}
 
-        <!-- Три когтя Monster по центру -->
         <g transform="translate(18, 36) scale(0.42)" fill="${flavor.clawFill}" stroke="${flavor.clawStroke}" stroke-width="6.5" stroke-linejoin="round">
           <path d="M18 12 L34 24 L46 14 L56 30 L68 24 L62 48 L74 62 L62 78 L68 98 L56 118 L62 142 L48 166 L54 192 L44 220 L50 248 L40 278 L34 252 L38 222 L30 194 L36 166 L28 140 L34 114 L24 90 L32 66 L18 46 L26 30 Z"/>
           <path d="M78 8 L98 22 L114 8 L128 24 L144 18 L134 44 L148 62 L134 82 L142 106 L128 132 L136 160 L122 190 L128 220 L116 252 L122 282 L110 256 L114 220 L104 190 L110 158 L100 128 L108 100 L96 74 L106 48 L88 28 Z"/>
           <path d="M148 16 L166 30 L180 20 L190 38 L200 34 L190 58 L200 78 L186 100 L194 124 L180 152 L186 180 L174 210 L180 240 L168 220 L172 188 L162 158 L168 128 L158 100 L166 74 L154 50 L162 32 Z"/>
         </g>
 
-        <!-- Подпись вкуса внизу банки -->
         <text x="40" y="128" text-anchor="middle" font-size="6.2" font-weight="900" letter-spacing="0.5" fill="#ffffff" stroke="#111111" stroke-width="1.6" paint-order="stroke">${flavor.shortTag}</text>
       </g>
 
-      <!-- Нижний металлический бортик -->
       <rect x="8" y="149" width="64" height="13" rx="5" fill="url(#metalRim-${uid})" stroke="#4b5563" stroke-width="1"/>
       <line x1="12" y1="158" x2="68" y2="158" stroke="#6b7280" stroke-width="1.2"/>
     </svg>
@@ -280,11 +289,14 @@ function normalizeItems(rawList) {
       cats.add('limited');
     }
 
+    const specs = Array.isArray(item.specs) && item.specs.length ? item.specs : DEFAULT_FRIDGE_SPECS;
+
     return {
       ...item,
       id,
       name,
-      categories: Array.from(cats)
+      categories: Array.from(cats),
+      specs
     };
   });
 }
@@ -298,7 +310,8 @@ function getProductById(id) {
     subtitle: '',
     description: '',
     price: null,
-    currency: CFG.currency || '₸'
+    currency: CFG.currency || '₸',
+    specs: DEFAULT_FRIDGE_SPECS
   };
 }
 
@@ -619,6 +632,29 @@ function syncProductModalButtons() {
   $('#pmToggleFav').textContent = isFav ? 'В избранном ♥' : 'В избранное ♡';
 }
 
+function renderProductSpecs(product) {
+  const body = $('#productModal .pm-body');
+  if (!body) return;
+
+  let specsBox = body.querySelector('#pmSpecs');
+  if (!specsBox) {
+    specsBox = document.createElement('div');
+    specsBox.id = 'pmSpecs';
+    specsBox.className = 'pm-specs';
+    const priceRow = body.querySelector('.pm-price-row');
+    if (priceRow) body.insertBefore(specsBox, priceRow);
+    else body.appendChild(specsBox);
+  }
+
+  const rows = Array.isArray(product.specs) && product.specs.length ? product.specs : DEFAULT_FRIDGE_SPECS;
+  specsBox.innerHTML = rows.map(row => `
+    <div class="pm-spec-row">
+      <span>${row.label}</span>
+      <strong>${row.value}</strong>
+    </div>
+  `).join('');
+}
+
 function openProductModal(id) {
   const p = ITEMS.find(x => String(x.id) === String(id));
   if (!p) return;
@@ -627,6 +663,7 @@ function openProductModal(id) {
   if ($('#pmBadge')) $('#pmBadge').textContent = p.badge || 'НОВОГОДНИЙ ДРОП';
   if ($('#pmTitle')) $('#pmTitle').textContent = p.name;
   if ($('#pmDesc')) $('#pmDesc').textContent = p.description || p.subtitle || '';
+  renderProductSpecs(p);
   if ($('#pmPrice')) $('#pmPrice').textContent = fmtPrice(p.price, p.currency);
   if ($('#pmOldPrice')) {
     $('#pmOldPrice').textContent = p.oldPrice ? fmtPrice(p.oldPrice, p.currency) : '';
