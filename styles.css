@@ -65,17 +65,15 @@ button { font: inherit; cursor: pointer; }
   animation: clawIntroZoom 4.8s cubic-bezier(0.25, 1, 0.5, 1) both;
 }
 
-/* Бегущий блик света */
 .glare-rect {
   animation: clawGlare 2.4s ease-in-out infinite 0.6s;
 }
 
 @keyframes clawGlare {
   0% { transform: translateX(0); }
-  60%, 100% { transform: translateX(260px); }
+  60%, 100% { transform: translateX(480px); }
 }
 
-/* Орлы */
 .eagle {
   position: absolute;
   font-size: 38px;
@@ -171,6 +169,8 @@ button { font: inherit; cursor: pointer; }
 .drawer-section { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
 .drawer-hint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .drawer-list-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+.drawer-list-card b { display: block; font-size: 12px; }
+.drawer-list-card small { color: var(--muted); font-size: 11px; }
 .drawer-mini-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 700; }
 
 .shop-main { max-width: 1120px; margin: 0 auto; padding: 14px 14px 40px; }
@@ -219,3 +219,54 @@ button { font: inherit; cursor: pointer; }
 .cm-box > div + div { border-top: 1px solid var(--line); }
 .cm-box span { color: var(--muted); }
 .cm-note { display: block; margin-top: 10px; text-align: center; font-size: 11px; color: var(--muted); }
+
+/* Тёмная тема */
+:root[data-theme="dark"] {
+  --bg: #0f0f11;
+  --surface: #18181c;
+  --ink: #f4f4f6;
+  --muted: #a1a1aa;
+  --line: #27272d;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .brand-intro {
+  background: #0f0f11;
+}
+
+:root[data-theme="dark"] .topbar {
+  background: rgba(15, 15, 17, 0.94);
+}
+
+:root[data-theme="dark"] .item-thumb {
+  border-color: #24242a;
+}
+
+:root[data-theme="dark"] .item-fallback-art {
+  background: #141418;
+  border-color: #2b2b32;
+}
+
+:root[data-theme="dark"] .fav-corner-btn {
+  background: rgba(24, 24, 28, 0.92);
+}
+
+:root[data-theme="dark"] .filter-pill.active,
+:root[data-theme="dark"] .drawer-item.active,
+:root[data-theme="dark"] .btn-dark {
+  background: #f4f4f6;
+  color: #0f0f11;
+  border-color: #f4f4f6;
+}
+
+:root[data-theme="dark"] .btn-outline {
+  background: #18181c;
+  color: #f4f4f6;
+  border-color: #2b2b32;
+}
+
+:root[data-theme="dark"] .modal-card,
+:root[data-theme="dark"] .drawer-panel,
+:root[data-theme="dark"] .drawer-list-card {
+  background: #141418;
+}
