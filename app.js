@@ -8,20 +8,61 @@ let activeImage = 0;
 let currentFilter = 'all';
 let lastFocusedElement = null;
 
-function contact(product = null) {
-  if (!SHOP.telegram || SHOP.telegram.includes('TYPE_SHOP_CONTACT')) {
-    alert('Контакт менеджера ещё не настроен. Укажи Telegram-ссылку в config.js в поле SHOP_CONFIG.telegram.');
+function buildTelegramOrderUrl(product = null) {
+  const baseUrl = (SHOP.telegram || 'https://t.me/mediummi').trim();
+  const message = product?.name
+    ? `Здравствуйте! Хочу оформить заказ на модель: ${product.name}`
+    : 'Здравствуйте! Хочу оформить заказ в TYPE SHOP.';
+  const sep = baseUrl.includes('?') ? '&' : '?';
+  return `${baseUrl}${sep}text=${encodeURIComponent(message)}`;
+}
+
+function openContactModal(product = null) {
+  const modal = $('#contactModal');
+  const linkEl = $('#openTelegramOrderLink');
+  const modelTextEl = $('#contactModalModel');
+  const statusEl = $('#copyStatusText');
+
+  const orderUrl = buildTelegramOrderUrl(product);
+
+  if (!modal || !linkEl) {
+    if (window.Telegram?.WebApp?.openTelegramLink) Telegram.WebApp.openTelegramLink(orderUrl);
+    else window.open(orderUrl, '_blank', 'noopener,noreferrer');
     return;
   }
-  const baseUrl = SHOP.telegram.trim();
-  const message = product?.name
-    ? `Здравствуйте! Хочу узнать подробности по модели: ${product.name}`
-    : 'Здравствуйте! Хочу обсудить заказ в TYPE SHOP.';
-  const sep = baseUrl.includes('?') ? '&' : '?';
-  const url = `${baseUrl}${sep}text=${encodeURIComponent(message)}`;
 
-  if (window.Telegram?.WebApp?.openTelegramLink) Telegram.WebApp.openTelegramLink(url);
-  else window.open(url, '_blank', 'noopener,noreferrer');
+  linkEl.href = orderUrl;
+  lastFocusedElement = document.activeElement;
+
+  if (modelTextEl) {
+    modelTextEl.textContent = product?.name
+      ? `Выбрана модель: ${product.name}. Нажмите ниже, чтобы написать @mediummi в личку.`
+      : 'Напишите в личные сообщения @mediummi — уточним наличие, цену и поможем оформить заказ.';
+  }
+
+  if (statusEl) {
+    statusEl.textContent = 'Откроется личный чат @mediummi с готовым сообщением по заказу.';
+  }
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  $('#closeContactModal')?.focus();
+}
+
+function closeContactModal() {
+  const modal = $('#contactModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  if (!$('#modal')?.classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
+  if (lastFocusedElement?.focus) lastFocusedElement.focus();
+}
+
+function contact(product = null) {
+  openContactModal(product);
 }
 
 function formatPrice(product) {
@@ -124,15 +165,45 @@ document.querySelectorAll('.collection-chip').forEach(button => button.addEventL
 }));
 
 $('#goCatalog').addEventListener('click', () => $('#catalog').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+
 ['#contactTop', '#contactBottom', '#contactNav', '#modalContact'].forEach(selector => {
-  $(selector).addEventListener('click', () => contact(activeProduct));
+  $(selector)?.addEventListener('click', () => contact(activeProduct));
 });
+
 $('#closeModal').addEventListener('click', closeModal);
+$('#closeContactModal')?.addEventListener('click', closeContactModal);
+$('#contactModal')?.addEventListener('click', event => {
+  if (event.target === $('#contactModal')) closeContactModal();
+});
+
+$('#openTelegramOrderLink')?.addEventListener('click', event => {
+  const href = event.currentTarget.href;
+  if (window.Telegram?.WebApp?.openTelegramLink) {
+    event.preventDefault();
+    Telegram.WebApp.openTelegramLink(href);
+  }
+});
+
+$('#copyTelegramLinkBtn')?.addEventListener('click', async () => {
+  const linkToCopy = (SHOP.telegram || 'https://t.me/mediummi').trim();
+  const statusEl = $('#copyStatusText');
+  try {
+    await navigator.clipboard.writeText(linkToCopy);
+    if (statusEl) statusEl.textContent = `Скопировано: ${linkToCopy}`;
+  } catch (_) {
+    if (statusEl) statusEl.textContent = `Ссылка: ${linkToCopy}`;
+  }
+});
+
 $('#prevImage').addEventListener('click', () => stepImage(-1));
 $('#nextImage').addEventListener('click', () => stepImage(1));
 $('#modal').addEventListener('click', event => { if (event.target === $('#modal')) closeModal(); });
+
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && $('#modal').classList.contains('open')) closeModal();
+  if (event.key === 'Escape') {
+    if ($('#contactModal')?.classList.contains('open')) closeContactModal();
+    else if ($('#modal')?.classList.contains('open')) closeModal();
+  }
   if (event.key === 'ArrowRight') stepImage(1);
   if (event.key === 'ArrowLeft') stepImage(-1);
 });
@@ -144,7 +215,6 @@ $('#modalImage').addEventListener('touchend', event => {
   if (Math.abs(diff) > 45) stepImage(diff < 0 ? 1 : -1);
 }, { passive: true });
 
-// Telegram Mini App: expand the viewport and match the light storefront theme.
 if (window.Telegram?.WebApp) {
   Telegram.WebApp.ready();
   Telegram.WebApp.expand();
@@ -157,7 +227,6 @@ if (window.Telegram?.WebApp) {
 
 renderProducts();
 
-// Brand intro: keep the logo on screen for 3.5 seconds, then reveal the shop.
 (() => {
   const intro = document.getElementById('brandIntro');
   if (!intro) return;
