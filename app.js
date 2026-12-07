@@ -73,6 +73,183 @@ const FALLBACK_PRODUCTS = [
   }
 ];
 
+const MONSTER_FLAVORS = [
+  {
+    id: 'usa',
+    shortTag: 'ULTRA USA',
+    clawFill: '#e5e7eb',
+    clawStroke: '#111111',
+    accent: '#ef233c',
+    renderBody: (uid) => `
+      <rect x="6" y="16" width="68" height="56" fill="#1b3b8c"/>
+      <circle cx="20" cy="28" r="2.2" fill="#fff"/>
+      <circle cx="34" cy="26" r="2.2" fill="#fff"/>
+      <circle cx="48" cy="28" r="2.2" fill="#fff"/>
+      <circle cx="60" cy="30" r="2.2" fill="#fff"/>
+      <circle cx="26" cy="40" r="2.2" fill="#fff"/>
+      <circle cx="40" cy="40" r="2.2" fill="#fff"/>
+      <circle cx="54" cy="42" r="2.2" fill="#fff"/>
+      <g transform="rotate(-18 40 115)">
+        <rect x="-15" y="72" width="110" height="10" fill="#d9232e"/>
+        <rect x="-15" y="82" width="110" height="10" fill="#ffffff"/>
+        <rect x="-15" y="92" width="110" height="10" fill="#d9232e"/>
+        <rect x="-15" y="102" width="110" height="10" fill="#ffffff"/>
+        <rect x="-15" y="112" width="110" height="10" fill="#d9232e"/>
+        <rect x="-15" y="122" width="110" height="10" fill="#ffffff"/>
+        <rect x="-15" y="132" width="110" height="14" fill="#d9232e"/>
+      </g>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    `
+  },
+  {
+    id: 'lemonade',
+    shortTag: 'LEMONADE',
+    clawFill: '#dc2626',
+    clawStroke: '#111111',
+    accent: '#1d4ed8',
+    renderBody: (uid) => `
+      <rect x="6" y="16" width="68" height="134" fill="#f8fafc"/>
+      <rect x="6" y="16" width="68" height="10" fill="#1d4ed8"/>
+      <path d="M6 126 Q40 116 74 126 L74 146 L6 146 Z" fill="#dc2626"/>
+      <path d="M6 136 Q40 128 74 136 L74 150 L6 150 Z" fill="#1d4ed8"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    `
+  },
+  {
+    id: 'grape',
+    shortTag: 'VOODOO GRAPE',
+    clawFill: '#7e22ce',
+    clawStroke: '#111111',
+    accent: '#a855f7',
+    renderBody: (uid) => `
+      <rect x="6" y="16" width="68" height="134" fill="#e6f032"/>
+      <path d="M6 132 L74 132 L74 150 L6 150 Z" fill="#7e22ce"/>
+      <circle cx="16" cy="141" r="3" fill="#ec4899"/>
+      <circle cx="32" cy="141" r="3" fill="#22d3ee"/>
+      <circle cx="48" cy="141" r="3" fill="#facc15"/>
+      <circle cx="64" cy="141" r="3" fill="#f97316"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    `
+  },
+  {
+    id: 'dragon',
+    shortTag: 'DRAGON TEA',
+    clawFill: '#92400e',
+    clawStroke: '#291506',
+    accent: '#facc15',
+    renderBody: (uid) => `
+      <rect x="6" y="16" width="68" height="134" fill="#65a30d"/>
+      <path d="M12 108 Q24 84 40 94 Q56 104 68 82" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+      <rect x="6" y="134" width="68" height="16" fill="#3f6212"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    `
+  },
+  {
+    id: 'pipeline',
+    shortTag: 'PIPELINE',
+    clawFill: '#fbcfe8',
+    clawStroke: '#831843',
+    accent: '#ec4899',
+    renderBody: (uid) => `
+      <rect x="6" y="16" width="68" height="134" fill="#f472b6"/>
+      <rect x="6" y="132" width="68" height="18" fill="#db2777"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    `
+  },
+  {
+    id: 'mango',
+    shortTag: 'MANGO LOCO',
+    clawFill: '#f59e0b',
+    clawStroke: '#1e293b',
+    accent: '#0284c7',
+    renderBody: (uid) => `
+      <rect x="6" y="16" width="68" height="134" fill="#38bdf8"/>
+      <rect x="6" y="132" width="68" height="18" fill="#0284c7"/>
+      <circle cx="18" cy="141" r="2.5" fill="#fbbf24"/>
+      <circle cx="40" cy="141" r="2.5" fill="#f43f5e"/>
+      <circle cx="62" cy="141" r="2.5" fill="#34d399"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    `
+  },
+  {
+    id: 'pacific',
+    shortTag: 'PACIFIC',
+    clawFill: '#dc2626',
+    clawStroke: '#111111',
+    accent: '#b91c1c',
+    renderBody: (uid) => `
+      <rect x="6" y="16" width="68" height="134" fill="#fef3c7"/>
+      <rect x="6" y="132" width="68" height="18" fill="#991b1b"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylShade-${uid})"/>
+      <rect x="6" y="16" width="68" height="134" fill="url(#cylHighlight-${uid})"/>
+    `
+  }
+];
+
+function buildRealisticCanSvg(flavor, uid) {
+  return `
+    <svg class="monster-can-svg" viewBox="0 0 80 168" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="canBodyClip-${uid}">
+          <rect x="6" y="16" width="68" height="134" rx="5"/>
+        </clipPath>
+        <linearGradient id="cylShade-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(0,0,0,0.28)"/>
+          <stop offset="22%" stop-color="rgba(0,0,0,0.02)"/>
+          <stop offset="55%" stop-color="rgba(255,255,255,0.08)"/>
+          <stop offset="85%" stop-color="rgba(0,0,0,0.14)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.34)"/>
+        </linearGradient>
+        <linearGradient id="cylHighlight-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+          <stop offset="26%" stop-color="rgba(255,255,255,0.42)"/>
+          <stop offset="34%" stop-color="rgba(255,255,255,0.08)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+        </linearGradient>
+        <linearGradient id="metalRim-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#9ca3af"/>
+          <stop offset="28%" stop-color="#f3f4f6"/>
+          <stop offset="52%" stop-color="#d1d5db"/>
+          <stop offset="80%" stop-color="#f9fafb"/>
+          <stop offset="100%" stop-color="#6b7280"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Верхний металлический обод и крышка -->
+      <rect x="8" y="3" width="64" height="14" rx="6" fill="url(#metalRim-${uid})" stroke="#4b5563" stroke-width="1"/>
+      <ellipse cx="40" cy="8" rx="24" ry="4" fill="#d1d5db" stroke="#6b7280" stroke-width="0.9"/>
+      <ellipse cx="40" cy="8" rx="11" ry="2.2" fill="#9ca3af"/>
+      <!-- Ключ открывашки -->
+      <ellipse cx="36" cy="7.5" rx="5.5" ry="2" fill="#e5e7eb" stroke="#374151" stroke-width="0.8"/>
+
+      <!-- Тело банки -->
+      <g clip-path="url(#canBodyClip-${uid})">
+        ${flavor.renderBody(uid)}
+
+        <!-- Три когтя Monster по центру -->
+        <g transform="translate(18, 36) scale(0.42)" fill="${flavor.clawFill}" stroke="${flavor.clawStroke}" stroke-width="6.5" stroke-linejoin="round">
+          <path d="M18 12 L34 24 L46 14 L56 30 L68 24 L62 48 L74 62 L62 78 L68 98 L56 118 L62 142 L48 166 L54 192 L44 220 L50 248 L40 278 L34 252 L38 222 L30 194 L36 166 L28 140 L34 114 L24 90 L32 66 L18 46 L26 30 Z"/>
+          <path d="M78 8 L98 22 L114 8 L128 24 L144 18 L134 44 L148 62 L134 82 L142 106 L128 132 L136 160 L122 190 L128 220 L116 252 L122 282 L110 256 L114 220 L104 190 L110 158 L100 128 L108 100 L96 74 L106 48 L88 28 Z"/>
+          <path d="M148 16 L166 30 L180 20 L190 38 L200 34 L190 58 L200 78 L186 100 L194 124 L180 152 L186 180 L174 210 L180 240 L168 220 L172 188 L162 158 L168 128 L158 100 L166 74 L154 50 L162 32 Z"/>
+        </g>
+
+        <!-- Подпись вкуса внизу банки -->
+        <text x="40" y="128" text-anchor="middle" font-size="6.2" font-weight="900" letter-spacing="0.5" fill="#ffffff" stroke="#111111" stroke-width="1.6" paint-order="stroke">${flavor.shortTag}</text>
+      </g>
+
+      <!-- Нижний металлический бортик -->
+      <rect x="8" y="149" width="64" height="13" rx="5" fill="url(#metalRim-${uid})" stroke="#4b5563" stroke-width="1"/>
+      <line x1="12" y1="158" x2="68" y2="158" stroke="#6b7280" stroke-width="1.2"/>
+    </svg>
+  `;
+}
+
 const CFG = typeof SHOP_CONFIG !== 'undefined' ? SHOP_CONFIG : {
   name: 'TYPE SHOP',
   telegram: 'https://t.me/mediummi',
@@ -155,6 +332,55 @@ try {
   }
 } catch (_) {}
 
+function initFallingCans() {
+  const container = document.getElementById('fallingCansBg');
+  if (!container) return;
+
+  const count = window.innerWidth < 600 ? 11 : 16;
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < count; i++) {
+    const flavor = MONSTER_FLAVORS[i % MONSTER_FLAVORS.length];
+    const uid = `${flavor.id}-${i}`;
+    const leftPct = ((i + 0.5) / count) * 100 + ((i % 2 === 0 ? -1 : 1) * 1.4);
+    const clampedLeft = Math.max(2, Math.min(91, leftPct));
+    const size = 42 + ((i * 7) % 18);
+    const duration = 11 + ((i * 3) % 8);
+    const delay = -((i * 1.7) % duration);
+    const tilt = ((i % 5) - 2) * 8;
+    const drift = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 4) * 6));
+    const opacity = currentTheme === 'dark' ? 0.2 : 0.24;
+
+    const el = document.createElement('div');
+    el.className = 'falling-can';
+    el.style.left = `${clampedLeft}%`;
+    el.style.setProperty('--can-size', `${size}px`);
+    el.style.setProperty('--fall-duration', `${duration}s`);
+    el.style.setProperty('--fall-delay', `${delay}s`);
+    el.style.setProperty('--sway-duration', `${3.8 + (i % 3) * 1.1}s`);
+    el.style.setProperty('--can-tilt', `${tilt}deg`);
+    el.style.setProperty('--drift-x', `${drift}px`);
+    el.style.setProperty('--can-opacity', String(opacity));
+
+    const inner = document.createElement('div');
+    inner.className = 'falling-can-inner';
+    inner.innerHTML = buildRealisticCanSvg(flavor, uid);
+
+    el.appendChild(inner);
+    fragment.appendChild(el);
+  }
+
+  container.innerHTML = '';
+  container.appendChild(fragment);
+}
+
+function updateCansOpacityForTheme(theme) {
+  const opacity = theme === 'dark' ? '0.2' : '0.24';
+  document.querySelectorAll('.falling-can').forEach(can => {
+    can.style.setProperty('--can-opacity', opacity);
+  });
+}
+
 function syncTelegramTheme(theme) {
   if (!window.Telegram?.WebApp) return;
   const color = theme === 'dark' ? '#0f0f11' : '#ffffff';
@@ -167,6 +393,7 @@ function syncTelegramTheme(theme) {
 function applyTheme(theme) {
   currentTheme = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', currentTheme);
+  updateCansOpacityForTheme(currentTheme);
   if ($('#themeStateBadge')) {
     $('#themeStateBadge').textContent = currentTheme === 'dark' ? 'Тёмная' : 'Светлая';
   }
@@ -500,6 +727,7 @@ function renderDrawerTab(tab) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initFallingCans();
   applyTheme(currentTheme);
   initIntro();
   updateBadges();
