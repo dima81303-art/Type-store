@@ -14,7 +14,7 @@
   <script src="products.js"></script>
 </head>
 <body id="top" class="theme-light">
-  <!-- Фоновый слой с банками Monster позади текста и карточек -->
+  <!-- Банки Monster на заднем фоне текста и карточек -->
   <div class="monster-bg-layer" aria-hidden="true">
     <img class="bg-can bg-can-1" src="assets/monster-cans/pipeline-punch.png" alt="" onerror="this.remove()">
     <img class="bg-can bg-can-2" src="assets/monster-cans/mango-loco.png" alt="" onerror="this.remove()">
@@ -50,7 +50,7 @@
   </header>
 
   <main>
-    <!-- Главный экран поверх фоновых банок -->
+    <!-- Главный экран -->
     <section class="hero hero-editorial" aria-labelledby="heroTitle">
       <div class="hero-copy">
         <span class="eyebrow">TYPE SHOP / COLLECTION 01</span>
@@ -76,76 +76,4 @@
     <section class="catalog" id="catalog">
       <div class="section-heading">
         <div><span class="eyebrow">TYPE SHOP COLLECTION</span><h2>Выбери свой дизайн<span>.</span></h2></div>
-        <span class="count" id="count">03 МОДЕЛИ</span>
-      </div>
-      <div class="product-grid" id="productGrid" aria-live="polite"></div>
-    </section>
-
-    <section class="brand-note" id="about">
-      <div class="note-top"><span class="eyebrow">БОЛЬШЕ, ЧЕМ ТЕХНИКА</span><span class="note-number">TS—01</span></div>
-      <h2>Характер<br>виден в деталях<span>.</span></h2>
-      <p>Три самостоятельных визуальных характера на одной компактной базе. Выразительный предмет для дома, рабочего пространства или личной коллекции.</p>
-      <div class="note-points">
-        <div><span>01</span><b>Выразительный дизайн</b><small>Коллекции с разным настроением и эстетикой.</small></div>
-        <div><span>02</span><b>Подробности лично</b><small>Уточняем комплектацию, доступность и стоимость.</small></div>
-        <div><span>03</span><b>Простой заказ</b><small>Помогаем выбрать модель в Telegram.</small></div>
-      </div>
-    </section>
-
-    <section class="contact-panel">
-      <span class="eyebrow">ЕСТЬ ВОПРОСЫ?</span>
-      <h2>Какой дизайн<br>твой?</h2>
-      <p>Напиши нам — расскажем о коллекциях и поможем с выбором.</p>
-      <button class="primary primary-light" id="contactBottom" type="button">Обсудить заказ <span aria-hidden="true">↗</span></button>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.4"/>
-          <path d="M11 10V22M16 8V24M21 10V22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <b>TYPE SHOP</b>
-    </div>
-    <p>Твой стиль. Твоя коллекция.</p>
-    <small class="fineprint">Изображения могут представлять визуальные концепции дизайна. Фактические характеристики, комплектация, стоимость и сроки отправки подтверждаются перед оформлением заказа.</small>
-    <small class="copyright">© TYPE SHOP</small>
-  </footer>
-
-  <nav class="bottom-nav" aria-label="Основная навигация">
-    <a class="selected" href="#top"><span aria-hidden="true">⌂</span>Главная</a>
-    <a href="#catalog"><span aria-hidden="true">▦</span>Каталог</a>
-    <a href="#about"><span aria-hidden="true">◇</span>О магазине</a>
-    <button id="contactNav" type="button"><span aria-hidden="true">↗</span>Контакты</button>
-  </nav>
-
-  <div class="modal-backdrop" id="modal" aria-hidden="true">
-    <article class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="close-modal" id="closeModal" type="button" aria-label="Закрыть">×</button>
-      <div class="gallery">
-        <button class="gallery-arrow prev" id="prevImage" type="button" aria-label="Предыдущее фото">‹</button>
-        <img id="modalImage" src="" alt="Фото холодильника">
-        <button class="gallery-arrow next" id="nextImage" type="button" aria-label="Следующее фото">›</button>
-        <span class="gallery-counter" id="galleryCounter">01 / 01</span>
-      </div>
-      <div class="gallery-hint">Листай фотографии свайпом</div>
-      <div class="thumbs" id="thumbs"></div>
-      <div class="modal-info">
-        <span class="eyebrow" id="modalTag"></span>
-        <h2 id="modalTitle"></h2>
-        <p id="modalDescription"></p>
-        <div class="meta-row"><span>Наличие</span><b id="modalAvailability">Уточняйте наличие</b></div>
-        <div class="meta-row"><span>Статус</span><b id="modalStatus">Предзаказ — уточняется</b></div>
-        <div class="meta-row"><span>Отправка</span><b id="modalShipping">Дата уточняется</b></div>
-        <div class="modal-bottom"><strong id="modalPrice">Цена по запросу</strong><button class="primary" id="modalContact" type="button">Узнать подробности ↗</button></div>
-        <small class="fineprint">Подтвердим наличие, стоимость и ориентировочную дату отправки в личной переписке.</small>
-      </div>
-    </article>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+        <span class="count" id="count">03 МО
