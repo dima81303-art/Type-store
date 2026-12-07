@@ -3,8 +3,8 @@
   --muted: #6f756b;
   --line: #e5e7e0;
   --paper: #fafbf8;
-  --soft: #f1f2ed;
-  --card-bg: #ffffff;
+  --soft: rgba(241, 242, 237, 0.88);
+  --card-bg: rgba(255, 255, 255, 0.92);
   --green: #9bdc25;
   --green-accent: #7fb818;
   --serif: Georgia, 'Times New Roman', serif;
@@ -18,16 +18,55 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+
 body {
   margin: 0;
   padding: 0 0 calc(76px + env(safe-area-inset-bottom));
   background: var(--paper);
   color: var(--ink);
   overflow-x: hidden;
+  position: relative;
 }
 
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; cursor: pointer; }
+
+/* Банки Monster на заднем фоне текста и карточек холодильников */
+.monster-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-can {
+  position: absolute;
+  width: clamp(78px, 22vw, 150px);
+  height: auto;
+  object-fit: contain;
+  opacity: 0.16;
+  filter: saturate(1.1) contrast(1.02) drop-shadow(0 12px 20px rgba(17, 20, 15, 0.12));
+  transition: transform 0.6s ease;
+}
+
+.bg-can-1 { top: 8%; right: -18px; transform: rotate(16deg); }
+.bg-can-2 { top: 24%; left: -22px; transform: rotate(-18deg); }
+.bg-can-3 { top: 43%; right: -14px; transform: rotate(-12deg); }
+.bg-can-4 { top: 61%; left: -16px; transform: rotate(14deg); }
+.bg-can-5 { top: 77%; right: -20px; transform: rotate(20deg); }
+.bg-can-6 { top: 88%; left: -14px; transform: rotate(-14deg); }
+
+/* Контент поверх фоновых банок */
+.topbar,
+main,
+footer,
+.bottom-nav {
+  position: relative;
+  z-index: 2;
+}
+
+.bottom-nav { position: fixed; z-index: 20; }
 
 /* Шапка сайта */
 .topbar {
@@ -37,7 +76,7 @@ button { font: inherit; cursor: pointer; }
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid #eceee7;
-  background: rgba(250, 251, 248, 0.92);
+  background: rgba(250, 251, 248, 0.86);
   backdrop-filter: blur(16px);
   position: sticky;
   top: 0;
@@ -64,7 +103,7 @@ button { font: inherit; cursor: pointer; }
 
 .header-contact {
   border: 1px solid #dfe2d8;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
   border-radius: 99px;
   padding: 9px 13px;
@@ -74,36 +113,37 @@ button { font: inherit; cursor: pointer; }
 
 .header-contact span { margin-left: 4px; color: var(--green-accent); }
 
-/* Первый экран без огромных кропнутых фото */
+/* Главный экран */
 .hero {
-  margin: 10px 12px 0;
-  border-radius: 20px;
+  margin: 12px 12px 0;
+  border-radius: 22px;
   background: var(--soft);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--line);
   overflow: hidden;
 }
 
-.hero-copy { padding: 24px 18px 18px; }
+.hero-copy { padding: 26px 18px 20px; }
 .eyebrow { font-size: 9px; letter-spacing: .18em; font-weight: 850; color: #77806f; }
 
 .hero h1 {
-  font-size: clamp(28px, 7.5vw, 42px);
-  line-height: 1.05;
-  letter-spacing: -.05em;
+  font-size: clamp(30px, 8vw, 46px);
+  line-height: 1.03;
+  letter-spacing: -.055em;
   margin: 10px 0 12px;
   font-weight: 900;
 }
 
 .hero h1 span, .section-heading h2 span, .brand-note h2 span { color: var(--green-accent); }
-.hero-copy p { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 0 0 16px; }
+.hero-copy p { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 0 0 18px; max-width: 440px; }
 
 .primary {
-  min-height: 44px;
+  min-height: 46px;
   background: #11140f;
   color: #fff;
   border: 0;
   border-radius: 999px;
-  padding: 0 18px;
+  padding: 0 19px;
   font-size: 11px;
   font-weight: 800;
   display: inline-flex;
@@ -111,43 +151,10 @@ button { font: inherit; cursor: pointer; }
   gap: 12px;
 }
 
-.hero-showcase { padding: 0 18px 16px; }
-
-.showcase-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 12px 14px;
-}
-
-.showcase-label {
-  display: block;
-  font-size: 8px;
-  letter-spacing: .16em;
-  font-weight: 850;
-  color: var(--muted);
-  margin-bottom: 8px;
-  text-align: center;
-}
-
-.showcase-cans {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-}
-
-.showcase-cans img {
-  height: 80px;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.1));
-}
-
 .hero-bottomline {
   display: flex;
   justify-content: space-between;
-  padding: 0 18px 14px;
+  padding: 0 18px 15px;
   color: var(--muted);
   font-size: 8px;
   letter-spacing: .15em;
@@ -170,7 +177,8 @@ button { font: inherit; cursor: pointer; }
 .collection-chip {
   flex: 0 0 auto;
   border: 1px solid #e3e5dd;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
   border-radius: 999px;
   padding: 8px 13px;
   display: flex;
@@ -190,12 +198,14 @@ button { font: inherit; cursor: pointer; }
 
 .product-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 
-/* Карточка товара */
+/* Карточки товаров */
 .product-card {
   border: 1px solid #e9ebe5;
   border-radius: 18px;
   overflow: hidden;
-  background: #fff;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(16, 21, 10, 0.04);
 }
 
 .card-image {
@@ -205,7 +215,7 @@ button { font: inherit; cursor: pointer; }
   display: block;
   border: 0;
   padding: 0;
-  background: #f2f3ef;
+  background: rgba(242, 243, 239, 0.85);
 }
 
 .card-image img {
@@ -244,8 +254,8 @@ button { font: inherit; cursor: pointer; }
 .details-btn { border: 0; background: #11140f; color: #fff; border-radius: 99px; padding: 8px 12px; font-size: 10px; font-weight: 800; }
 .details-btn span { color: var(--green); margin-left: 4px; }
 
-/* Блок "О нас" и Контакты */
-.brand-note { margin: 10px 12px 14px; padding: 20px 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 18px; }
+/* О нас и Контакты */
+.brand-note { margin: 10px 12px 14px; padding: 20px 16px; background: var(--soft); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 18px; }
 .note-top { display: flex; justify-content: space-between; }
 .note-number { font-size: 9px; color: var(--muted); }
 .brand-note h2, .contact-panel h2 { font-size: clamp(28px, 7vw, 38px); line-height: 1; margin: 14px 0 10px; font-weight: 900; }
@@ -257,12 +267,12 @@ button { font: inherit; cursor: pointer; }
 .note-points b { font-size: 11px; }
 .note-points small { font-size: 10px; color: var(--muted); }
 
-.contact-panel { margin: 0 12px 16px; padding: 20px 16px; background: #11140f; color: #fff; border-radius: 18px; }
+.contact-panel { margin: 0 12px 16px; padding: 20px 16px; background: rgba(17, 20, 15, 0.96); color: #fff; border-radius: 18px; }
 .contact-panel .eyebrow { color: #a8d66b; }
 .primary-light { margin-top: 16px; background: var(--green); color: #17200d; }
 
 /* Подвал и Навигация */
-footer { padding: 20px 16px 24px; text-align: center; }
+footer { padding: 20px 16px 24px; text-align: center; background: rgba(250, 251, 248, 0.86); backdrop-filter: blur(8px); }
 .footer-brand { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; }
 .footer-brand + p { font-size: 11px; color: var(--muted); margin: 8px 0 14px; }
 .fineprint { font-size: 8px; line-height: 1.5; color: var(--muted); }
@@ -319,26 +329,9 @@ footer { padding: 20px 16px 24px; text-align: center; }
 /* Десктоп верстка */
 @media (min-width: 700px) {
   body { max-width: 1120px; margin: 0 auto; padding-bottom: 0; }
-  .hero { margin: 20px 24px 0; display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; }
-  .hero-copy { padding: 36px 30px; }
-  .hero-showcase { padding: 24px; }
+  .hero { margin: 20px 24px 0; }
+  .hero-copy { padding: 36px 32px 24px; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bg-can { width: clamp(110px, 12vw, 175px); opacity: 0.2; }
   .bottom-nav { display: none; }
 }
-
-/* Боковые банки Monster */
-.monster-rain { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; display: none; }
-.monster-rain-rail { position: absolute; inset: 0 auto 0 0; width: 90px; }
-.monster-rain-right { left: auto; right: 0; }
-.monster-can { position: absolute; top: -38vh; left: 10px; width: clamp(44px, 4vw, 64px); pointer-events: auto; opacity: 0; animation: monsterCanFall 22s linear infinite; }
-.monster-rain-right .monster-can { left: auto; right: 10px; }
-.monster-can img { display: block; width: 100%; height: auto; }
-
-@keyframes monsterCanFall {
-  0% { top: -42vh; opacity: 0; transform: rotate(-10deg); }
-  10% { opacity: 0.95; }
-  90% { opacity: 0.95; }
-  100% { top: 112vh; opacity: 0; transform: rotate(14deg); }
-}
-
-@media (min-width: 1240px) { .monster-rain { display: block; } }
