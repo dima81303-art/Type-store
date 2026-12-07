@@ -1,13 +1,12 @@
 // НАСТРОЙКИ TYPE SHOP
-// Меняй значения здесь. Ссылку Telegram укажи в формате https://t.me/username
 const SHOP_CONFIG = {
   name: 'TYPE SHOP',
-  telegram: 'https://t.me/TYPE_SHOP_CONTACT', // ЗАМЕНИ на свой Telegram
+  telegram: 'https://t.me/TupeShopapp_app',
   currency: '₸',
   hero: {
-    eyebrow: 'НЕОБЫЧНАЯ ТЕХНИКА ДЛЯ ТВОЕГО ПРОСТРАНСТВА',
-    title: 'Дизайн, который охлаждает.',
-    description: 'Три авторских оформления мини-холодильника. Выбирай настроение — от тёплого дерева до чистого чёрного и праздничной зимней графики.'
+    eyebrow: 'TYPE SHOP / COLLECTION 01 — ЛИМИТИРОВАННАЯ СЕРИЯ',
+    title: 'Дизайнерские объекты с ледяным характером.',
+    description: 'Собираем эстетику редких банок, кастомных деталей и компактной техники для интерьера, студии или личной полки.'
   },
   contacts: {
     phone: '',
