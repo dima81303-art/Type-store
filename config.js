@@ -4,13 +4,14 @@ const SHOP_CONFIG = {
   telegram: 'https://t.me/TupeShopapp_app',
   currency: '₸',
   hero: {
-    eyebrow: 'TYPE SHOP / COLLECTION 01 — ЛИМИТИРОВАННАЯ СЕРИЯ',
+    eyebrow: 'TYPE SHOP / COLLECTION 01',
     title: 'Дизайнерские объекты с ледяным характером.',
-    description: 'Собираем эстетику редких банок, кастомных деталей и компактной техники для интерьера, студии или личной полки.'
+    description: 'Эстетика редких банок, кастомных деталей и компактных мини-холодильников для вашего интерьера.'
   },
   contacts: {
     phone: '',
-    email: ''
+    email: '',
+    manager: 'https://t.me/mediummi'
   },
   delivery: 'Условия и сроки доставки уточняйте в Telegram.',
   payment: 'Способы оплаты согласовываются при оформлении заказа.'
