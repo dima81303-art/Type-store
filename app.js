@@ -87,7 +87,6 @@ function normalizeItems(rawList) {
     const name = String(item.name || `ТОВАР ${idx + 1}`);
     const lowerName = name.toLowerCase();
 
-    // Поддержка и category (строка), и categories (массив)
     const cats = new Set();
     if (Array.isArray(item.categories)) {
       item.categories.forEach(c => c && cats.add(String(c)));
@@ -96,12 +95,10 @@ function normalizeItems(rawList) {
       cats.add(String(item.category));
     }
 
-    // Новогодний холодильник — всегда в «Всё» и «Сезонный»
     if (id === 'christmas-edition' || lowerName.includes('christmas')) {
       cats.add('seasonal');
     }
 
-    // Кофейный холодильник — всегда в «Всё» и «Лимитка»
     if (id === 'coffee-edition' || lowerName.includes('coffee')) {
       cats.add('limited');
     }
@@ -139,10 +136,12 @@ let currentFilter = 'all';
 let currentProduct = null;
 let favorites = [];
 let cart = [];
+let currentTheme = 'light';
 
 try {
   const savedFav = JSON.parse(localStorage.getItem('typeshop_fav') || '[]');
   const savedCart = JSON.parse(localStorage.getItem('typeshop_cart') || '[]');
+  const savedTheme = localStorage.getItem('typeshop_theme');
   if (Array.isArray(savedFav)) favorites = savedFav.map(String);
   if (Array.isArray(savedCart)) {
     cart = savedCart
@@ -151,7 +150,35 @@ try {
         : { id: String(entry.id), name: entry.name || getProductById(String(entry.id)).name, qty: Number(entry.qty) || 1 })
       .filter(x => x.id);
   }
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    currentTheme = savedTheme;
+  }
 } catch (_) {}
+
+function syncTelegramTheme(theme) {
+  if (!window.Telegram?.WebApp) return;
+  const color = theme === 'dark' ? '#0f0f11' : '#ffffff';
+  try {
+    Telegram.WebApp.setHeaderColor?.(color);
+    Telegram.WebApp.setBackgroundColor?.(color);
+  } catch (_) {}
+}
+
+function applyTheme(theme) {
+  currentTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  if ($('#themeStateBadge')) {
+    $('#themeStateBadge').textContent = currentTheme === 'dark' ? 'Тёмная' : 'Светлая';
+  }
+  try {
+    localStorage.setItem('typeshop_theme', currentTheme);
+  } catch (_) {}
+  syncTelegramTheme(currentTheme);
+}
+
+function toggleTheme() {
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+}
 
 function startFireworks() {
   const canvas = document.getElementById('fireworksCanvas');
@@ -473,6 +500,7 @@ function renderDrawerTab(tab) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  applyTheme(currentTheme);
   initIntro();
   updateBadges();
   renderGrid();
@@ -497,6 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
     closeDrawer();
     openContactModal(currentProduct);
   });
+  $('#drawerThemeBtn')?.addEventListener('click', toggleTheme);
 
   $('#closeProductModal')?.addEventListener('click', closeProductModal);
   $('#productModal')?.addEventListener('click', e => {
@@ -540,8 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       Telegram.WebApp.ready();
       Telegram.WebApp.expand();
-      Telegram.WebApp.setHeaderColor?.('#ffffff');
-      Telegram.WebApp.setBackgroundColor?.('#ffffff');
+      syncTelegramTheme(currentTheme);
     } catch (_) {}
   }
 });
