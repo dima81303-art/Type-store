@@ -1,12 +1,21 @@
-// TYPE SHOP — логика каталога. Товары редактируются в products.js,
-// настройки магазина — в config.js.
-const SHOP = { ...SHOP_CONFIG, products: PRODUCTS };
+// TYPE SHOP — безопасный запуск в Telegram WebView + контакты на @mediummi
+const SHOP = { ...SHOP_CONFIG, products: typeof PRODUCTS !== 'undefined' ? PRODUCTS : [] };
 
 const $ = selector => document.querySelector(selector);
 let activeProduct = null;
 let activeImage = 0;
 let currentFilter = 'all';
 let lastFocusedElement = null;
+
+// Безопасная быстрорастворимая заставка (не застревает)
+function initIntro() {
+  const intro = document.getElementById('brandIntro');
+  if (!intro) return;
+  setTimeout(() => {
+    intro.classList.add('is-hidden');
+    setTimeout(() => intro.remove(), 350);
+  }, 1100);
+}
 
 function buildTelegramOrderUrl(product = null) {
   const baseUrl = (SHOP.telegram || 'https://t.me/mediummi').trim();
@@ -26,8 +35,11 @@ function openContactModal(product = null) {
   const orderUrl = buildTelegramOrderUrl(product);
 
   if (!modal || !linkEl) {
-    if (window.Telegram?.WebApp?.openTelegramLink) Telegram.WebApp.openTelegramLink(orderUrl);
-    else window.open(orderUrl, '_blank', 'noopener,noreferrer');
+    if (window.Telegram?.WebApp?.openTelegramLink) {
+      Telegram.WebApp.openTelegramLink(orderUrl);
+    } else {
+      window.open(orderUrl, '_blank', 'noopener,noreferrer');
+    }
     return;
   }
 
@@ -36,12 +48,12 @@ function openContactModal(product = null) {
 
   if (modelTextEl) {
     modelTextEl.textContent = product?.name
-      ? `Выбрана модель: ${product.name}. Нажмите ниже, чтобы написать @mediummi в личку.`
+      ? `Выбрана модель: ${product.name}. Нажмите ниже, чтобы написать @mediummi.`
       : 'Напишите в личные сообщения @mediummi — уточним наличие, цену и поможем оформить заказ.';
   }
 
   if (statusEl) {
-    statusEl.textContent = 'Откроется личный чат @mediummi с готовым сообщением по заказу.';
+    statusEl.textContent = 'Ссылка откроет личный диалог с готовым сообщением по заказу.';
   }
 
   modal.classList.add('open');
@@ -76,12 +88,14 @@ function formatPrice(product) {
 }
 
 function renderProducts() {
+  const grid = $('#productGrid');
+  if (!grid) return;
   const products = SHOP.products
     .filter(p => p.active !== false && (currentFilter === 'all' || p.category === currentFilter))
     .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
 
-  $('#count').textContent = `${String(products.length).padStart(2, '0')} МОДЕЛИ`;
-  $('#productGrid').innerHTML = products.map(p => `
+  if ($('#count')) $('#count').textContent = `${String(products.length).padStart(2, '0')} МОДЕЛИ`;
+  grid.innerHTML = products.map(p => `
     <article class="product-card product-${p.id}">
       <button class="card-image" data-open="${p.id}" type="button" aria-label="Открыть ${p.name}">
         <img src="${p.images[0]}" alt="${p.name}" loading="lazy" decoding="async">
@@ -106,39 +120,49 @@ function openProduct(id) {
   if (!activeProduct) return;
   lastFocusedElement = document.activeElement;
   activeImage = 0;
-  $('#modalTag').textContent = activeProduct.tag;
-  $('#modalTitle').textContent = activeProduct.name;
-  $('#modalDescription').textContent = activeProduct.description;
-  $('#modalPrice').textContent = activeProduct.price === null || activeProduct.price === undefined || activeProduct.price === ''
-    ? 'Цена по запросу'
-    : `${Number(activeProduct.price).toLocaleString('ru-RU')} ${activeProduct.currency || SHOP.currency || '₸'}`;
-  $('#modalStatus').textContent = activeProduct.status;
-  $('#modalAvailability').textContent = activeProduct.availability || activeProduct.status;
-  $('#modalShipping').textContent = activeProduct.shipping;
+  if ($('#modalTag')) $('#modalTag').textContent = activeProduct.tag;
+  if ($('#modalTitle')) $('#modalTitle').textContent = activeProduct.name;
+  if ($('#modalDescription')) $('#modalDescription').textContent = activeProduct.description;
+  if ($('#modalPrice')) {
+    $('#modalPrice').textContent = activeProduct.price === null || activeProduct.price === undefined || activeProduct.price === ''
+      ? 'Цена по запросу'
+      : `${Number(activeProduct.price).toLocaleString('ru-RU')} ${activeProduct.currency || SHOP.currency || '₸'}`;
+  }
+  if ($('#modalStatus')) $('#modalStatus').textContent = activeProduct.status;
+  if ($('#modalAvailability')) $('#modalAvailability').textContent = activeProduct.availability || activeProduct.status;
+  if ($('#modalShipping')) $('#modalShipping').textContent = activeProduct.shipping;
+
   renderGallery();
-  $('#modal').classList.add('open');
-  $('#modal').setAttribute('aria-hidden', 'false');
+  $('#modal')?.classList.add('open');
+  $('#modal')?.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  $('#closeModal').focus();
+  $('#closeModal')?.focus();
 }
 
 function renderGallery() {
   const product = activeProduct;
-  $('#modalImage').src = product.images[activeImage];
-  $('#modalImage').alt = `${product.name}, фото ${activeImage + 1}`;
-  $('#galleryCounter').textContent = `${String(activeImage + 1).padStart(2, '0')} / ${String(product.images.length).padStart(2, '0')}`;
-  $('#thumbs').innerHTML = product.images.map((src, index) => `
-    <button class="${index === activeImage ? 'active' : ''}" data-thumb="${index}" type="button" aria-label="Фото ${index + 1}" aria-pressed="${index === activeImage}">
-      <img src="${src}" alt="" loading="lazy" decoding="async">
-    </button>`).join('');
-  document.querySelectorAll('[data-thumb]').forEach(button => button.addEventListener('click', () => {
-    activeImage = Number(button.dataset.thumb);
-    renderGallery();
-  }));
+  if (!product) return;
+  if ($('#modalImage')) {
+    $('#modalImage').src = product.images[activeImage];
+    $('#modalImage').alt = `${product.name}, фото ${activeImage + 1}`;
+  }
+  if ($('#galleryCounter')) {
+    $('#galleryCounter').textContent = `${String(activeImage + 1).padStart(2, '0')} / ${String(product.images.length).padStart(2, '0')}`;
+  }
+  if ($('#thumbs')) {
+    $('#thumbs').innerHTML = product.images.map((src, index) => `
+      <button class="${index === activeImage ? 'active' : ''}" data-thumb="${index}" type="button" aria-label="Фото ${index + 1}">
+        <img src="${src}" alt="" loading="lazy">
+      </button>`).join('');
+    document.querySelectorAll('[data-thumb]').forEach(button => button.addEventListener('click', () => {
+      activeImage = Number(button.dataset.thumb);
+      renderGallery();
+    }));
+  }
   const hasSeveral = product.images.length > 1;
   document.querySelectorAll('.gallery-arrow').forEach(button => button.style.display = hasSeveral ? '' : 'none');
-  $('#thumbs').style.display = hasSeveral ? 'flex' : 'none';
-  $('.gallery-hint').style.display = hasSeveral ? 'block' : 'none';
+  if ($('#thumbs')) $('#thumbs').style.display = hasSeveral ? 'flex' : 'none';
+  if ($('.gallery-hint')) $('.gallery-hint').style.display = hasSeveral ? 'block' : 'none';
 }
 
 function stepImage(delta) {
@@ -148,89 +172,76 @@ function stepImage(delta) {
 }
 
 function closeModal() {
-  $('#modal').classList.remove('open');
-  $('#modal').setAttribute('aria-hidden', 'true');
+  $('#modal')?.classList.remove('open');
+  $('#modal')?.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   if (lastFocusedElement?.focus) lastFocusedElement.focus();
 }
 
-document.querySelectorAll('.collection-chip').forEach(button => button.addEventListener('click', () => {
-  currentFilter = button.dataset.filter;
-  document.querySelectorAll('.collection-chip').forEach(item => {
-    const active = item === button;
-    item.classList.toggle('active', active);
-    item.setAttribute('aria-pressed', String(active));
-  });
+// Привязка событий
+document.addEventListener('DOMContentLoaded', () => {
+  initIntro();
   renderProducts();
-}));
 
-$('#goCatalog').addEventListener('click', () => $('#catalog').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  document.querySelectorAll('.collection-chip').forEach(button => button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter;
+    document.querySelectorAll('.collection-chip').forEach(item => {
+      item.classList.toggle('active', item === button);
+    });
+    renderProducts();
+  }));
 
-['#contactTop', '#contactBottom', '#contactNav', '#modalContact'].forEach(selector => {
-  $(selector)?.addEventListener('click', () => contact(activeProduct));
-});
+  $('#goCatalog')?.addEventListener('click', () => $('#catalog')?.scrollIntoView({ behavior: 'smooth' }));
 
-$('#closeModal').addEventListener('click', closeModal);
-$('#closeContactModal')?.addEventListener('click', closeContactModal);
-$('#contactModal')?.addEventListener('click', event => {
-  if (event.target === $('#contactModal')) closeContactModal();
-});
+  ['#contactTop', '#contactBottom', '#contactNav', '#modalContact'].forEach(selector => {
+    $(selector)?.addEventListener('click', () => contact(activeProduct));
+  });
 
-$('#openTelegramOrderLink')?.addEventListener('click', event => {
-  const href = event.currentTarget.href;
-  if (window.Telegram?.WebApp?.openTelegramLink) {
-    event.preventDefault();
-    Telegram.WebApp.openTelegramLink(href);
+  $('#closeModal')?.addEventListener('click', closeModal);
+  $('#closeContactModal')?.addEventListener('click', closeContactModal);
+  $('#contactModal')?.addEventListener('click', event => {
+    if (event.target === $('#contactModal')) closeContactModal();
+  });
+
+  $('#openTelegramOrderLink')?.addEventListener('click', event => {
+    const href = event.currentTarget.href;
+    if (window.Telegram?.WebApp?.openTelegramLink) {
+      event.preventDefault();
+      Telegram.WebApp.openTelegramLink(href);
+    }
+  });
+
+  $('#copyTelegramLinkBtn')?.addEventListener('click', async () => {
+    const linkToCopy = (SHOP.telegram || 'https://t.me/mediummi').trim();
+    const statusEl = $('#copyStatusText');
+    try {
+      await navigator.clipboard.writeText(linkToCopy);
+      if (statusEl) statusEl.textContent = `Скопировано: ${linkToCopy}`;
+    } catch (_) {
+      if (statusEl) statusEl.textContent = `Ссылка: ${linkToCopy}`;
+    }
+  });
+
+  $('#prevImage')?.addEventListener('click', () => stepImage(-1));
+  $('#nextImage')?.addEventListener('click', () => stepImage(1));
+  $('#modal')?.addEventListener('click', event => { if (event.target === $('#modal')) closeModal(); });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if ($('#contactModal')?.classList.contains('open')) closeContactModal();
+      else if ($('#modal')?.classList.contains('open')) closeModal();
+    }
+    if (event.key === 'ArrowRight') stepImage(1);
+    if (event.key === 'ArrowLeft') stepImage(-1);
+  });
+
+  // Инициализация WebApp Telegram
+  if (window.Telegram?.WebApp) {
+    try {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+      Telegram.WebApp.setHeaderColor('#fafbf8');
+      Telegram.WebApp.setBackgroundColor('#fafbf8');
+    } catch (_) {}
   }
 });
-
-$('#copyTelegramLinkBtn')?.addEventListener('click', async () => {
-  const linkToCopy = (SHOP.telegram || 'https://t.me/mediummi').trim();
-  const statusEl = $('#copyStatusText');
-  try {
-    await navigator.clipboard.writeText(linkToCopy);
-    if (statusEl) statusEl.textContent = `Скопировано: ${linkToCopy}`;
-  } catch (_) {
-    if (statusEl) statusEl.textContent = `Ссылка: ${linkToCopy}`;
-  }
-});
-
-$('#prevImage').addEventListener('click', () => stepImage(-1));
-$('#nextImage').addEventListener('click', () => stepImage(1));
-$('#modal').addEventListener('click', event => { if (event.target === $('#modal')) closeModal(); });
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    if ($('#contactModal')?.classList.contains('open')) closeContactModal();
-    else if ($('#modal')?.classList.contains('open')) closeModal();
-  }
-  if (event.key === 'ArrowRight') stepImage(1);
-  if (event.key === 'ArrowLeft') stepImage(-1);
-});
-
-let touchStartX = 0;
-$('#modalImage').addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
-$('#modalImage').addEventListener('touchend', event => {
-  const diff = event.changedTouches[0].screenX - touchStartX;
-  if (Math.abs(diff) > 45) stepImage(diff < 0 ? 1 : -1);
-}, { passive: true });
-
-if (window.Telegram?.WebApp) {
-  Telegram.WebApp.ready();
-  Telegram.WebApp.expand();
-  try {
-    Telegram.WebApp.setHeaderColor('#fafbf8');
-    Telegram.WebApp.setBackgroundColor('#fafbf8');
-    Telegram.WebApp.enableClosingConfirmation?.();
-  } catch (_) {}
-}
-
-renderProducts();
-
-(() => {
-  const intro = document.getElementById('brandIntro');
-  if (!intro) return;
-  const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 3500;
-  window.setTimeout(() => intro.classList.add('is-hidden'), delay);
-  window.setTimeout(() => intro.remove(), delay + 650);
-})();
