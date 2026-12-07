@@ -14,23 +14,90 @@
   <script src="products.js"></script>
 </head>
 <body id="top">
-  <!-- Заставка с классическим зелёным логотипом Monster -->
+  <!-- Анимированная 5-секундная заставка: когти, орлы, блик и фейерверк -->
   <div class="brand-intro" id="brandIntro" aria-label="TYPE SHOP — загрузка магазина">
-    <div class="brand-intro-logo" aria-hidden="true">
-      <svg width="76" height="76" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9 9C8.2 18.5 9.6 29.5 14.2 39C14.8 31 15.6 22 15.4 13.5C17.8 21.5 19.4 30.5 20.2 39.5C21.8 31 23.2 22 23.4 13.5C25.8 21.5 27.6 30.5 28.6 39.5C30.4 31 31.8 22 32.2 13.5C34.2 21.5 35.8 30.5 36.8 39C39.2 30 40.4 19.5 39.2 9C36.8 15.5 35.4 22.5 34.8 29C33.4 21.5 31.6 14.5 29.4 9C27.6 16 26.4 23 26 29.5C24.4 21.5 22.4 14.5 20 9C18.2 16 17.2 23 16.8 29.5C15.2 21.5 12.8 14.5 9 9Z" fill="#22c55e"/>
-      </svg>
+    <canvas id="fireworksCanvas" class="fw-canvas"></canvas>
+
+    <div class="brand-intro-stage">
+      <div class="eagle eagle-left" aria-hidden="true">🦅</div>
+      <div class="eagle eagle-right" aria-hidden="true">🦅</div>
+
+      <div class="brand-intro-logo" aria-hidden="true">
+        <svg class="us-claw-svg" width="110" height="142" viewBox="0 0 120 155" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="clawClipIntro">
+              <path d="M18 14C24 36 27 64 25 95C24 114 27 131 32 142C30 123 30 100 33 74C35 51 34 29 27 14Z"/>
+              <path d="M53 10C58 38 60 72 58 108C57 126 59 141 64 150C63 130 64 105 68 76C71 50 70 26 63 10Z"/>
+              <path d="M88 15C92 38 94 65 92 92C91 108 93 121 97 129C96 112 97 92 100 68C103 46 102 27 96 15Z"/>
+            </clipPath>
+            <linearGradient id="glareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+              <stop offset="45%" stop-color="rgba(255,255,255,0.1)"/>
+              <stop offset="50%" stop-color="rgba(255,255,255,0.95)"/>
+              <stop offset="55%" stop-color="rgba(255,255,255,0.1)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </linearGradient>
+          </defs>
+
+          <g clip-path="url(#clawClipIntro)">
+            <rect x="0" y="0" width="120" height="68" fill="#1d3f8f"/>
+            <g fill="#ffffff">
+              <circle cx="24" cy="20" r="3.2"/><circle cx="44" cy="18" r="3.2"/><circle cx="64" cy="17" r="3.2"/><circle cx="84" cy="19" r="3.2"/><circle cx="101" cy="21" r="3.2"/>
+              <circle cx="33" cy="34" r="3.2"/><circle cx="53" cy="33" r="3.2"/><circle cx="73" cy="33" r="3.2"/><circle cx="92" cy="35" r="3.2"/>
+              <circle cx="23" cy="49" r="3.2"/><circle cx="43" cy="48" r="3.2"/><circle cx="63" cy="48" r="3.2"/><circle cx="83" cy="49" r="3.2"/><circle cx="100" cy="51" r="3.2"/>
+            </g>
+            <rect x="0" y="68" width="120" height="12" fill="#d9232e"/>
+            <rect x="0" y="80" width="120" height="12" fill="#f7f7f5"/>
+            <rect x="0" y="92" width="120" height="12" fill="#d9232e"/>
+            <rect x="0" y="104" width="120" height="12" fill="#f7f7f5"/>
+            <rect x="0" y="116" width="120" height="12" fill="#d9232e"/>
+            <rect x="0" y="128" width="120" height="27" fill="#f7f7f5"/>
+            <rect class="glare-rect" x="-120" y="0" width="240" height="155" fill="url(#glareGrad)"/>
+          </g>
+
+          <g fill="none" stroke="#111111" stroke-width="4.5" stroke-linejoin="round">
+            <path d="M18 14C24 36 27 64 25 95C24 114 27 131 32 142C30 123 30 100 33 74C35 51 34 29 27 14Z"/>
+            <path d="M53 10C58 38 60 72 58 108C57 126 59 141 64 150C63 130 64 105 68 76C71 50 70 26 63 10Z"/>
+            <path d="M88 15C92 38 94 65 92 92C91 108 93 121 97 129C96 112 97 92 100 68C103 46 102 27 96 15Z"/>
+          </g>
+        </svg>
+      </div>
     </div>
+
     <span class="brand-intro-name">TYPE SHOP</span>
     <span class="brand-intro-caption">NEW YEAR DROP</span>
   </div>
 
-  <!-- Шапка: слева классический зелёный логотип Monster, справа 3 полоски -->
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TYPE SHOP — главная">
       <span class="monster-logo" aria-hidden="true">
-        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M9 9C8.2 18.5 9.6 29.5 14.2 39C14.8 31 15.6 22 15.4 13.5C17.8 21.5 19.4 30.5 20.2 39.5C21.8 31 23.2 22 23.4 13.5C25.8 21.5 27.6 30.5 28.6 39.5C30.4 31 31.8 22 32.2 13.5C34.2 21.5 35.8 30.5 36.8 39C39.2 30 40.4 19.5 39.2 9C36.8 15.5 35.4 22.5 34.8 29C33.4 21.5 31.6 14.5 29.4 9C27.6 16 26.4 23 26 29.5C24.4 21.5 22.4 14.5 20 9C18.2 16 17.2 23 16.8 29.5C15.2 21.5 12.8 14.5 9 9Z" fill="#22c55e"/>
+        <svg class="us-claw-svg" width="32" height="40" viewBox="0 0 120 155" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="clawClipHeader">
+              <path d="M18 14C24 36 27 64 25 95C24 114 27 131 32 142C30 123 30 100 33 74C35 51 34 29 27 14Z"/>
+              <path d="M53 10C58 38 60 72 58 108C57 126 59 141 64 150C63 130 64 105 68 76C71 50 70 26 63 10Z"/>
+              <path d="M88 15C92 38 94 65 92 92C91 108 93 121 97 129C96 112 97 92 100 68C103 46 102 27 96 15Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#clawClipHeader)">
+            <rect x="0" y="0" width="120" height="68" fill="#1d3f8f"/>
+            <g fill="#ffffff">
+              <circle cx="24" cy="20" r="3.4"/><circle cx="44" cy="18" r="3.4"/><circle cx="64" cy="17" r="3.4"/><circle cx="84" cy="19" r="3.4"/><circle cx="101" cy="21" r="3.4"/>
+              <circle cx="33" cy="34" r="3.4"/><circle cx="53" cy="33" r="3.4"/><circle cx="73" cy="33" r="3.4"/><circle cx="92" cy="35" r="3.4"/>
+              <circle cx="23" cy="49" r="3.4"/><circle cx="43" cy="48" r="3.4"/><circle cx="63" cy="48" r="3.4"/><circle cx="83" cy="49" r="3.4"/><circle cx="100" cy="51" r="3.4"/>
+            </g>
+            <rect x="0" y="68" width="120" height="12" fill="#d9232e"/>
+            <rect x="0" y="80" width="120" height="12" fill="#f7f7f5"/>
+            <rect x="0" y="92" width="120" height="12" fill="#d9232e"/>
+            <rect x="0" y="104" width="120" height="12" fill="#f7f7f5"/>
+            <rect x="0" y="116" width="120" height="12" fill="#d9232e"/>
+            <rect x="0" y="128" width="120" height="27" fill="#f7f7f5"/>
+          </g>
+          <g fill="none" stroke="#111111" stroke-width="5" stroke-linejoin="round">
+            <path d="M18 14C24 36 27 64 25 95C24 114 27 131 32 142C30 123 30 100 33 74C35 51 34 29 27 14Z"/>
+            <path d="M53 10C58 38 60 72 58 108C57 126 59 141 64 150C63 130 64 105 68 76C71 50 70 26 63 10Z"/>
+            <path d="M88 15C92 38 94 65 92 92C91 108 93 121 97 129C96 112 97 92 100 68C103 46 102 27 96 15Z"/>
+          </g>
         </svg>
       </span>
       <span class="brand-title">TYPE SHOP</span>
@@ -43,17 +110,15 @@
     </button>
   </header>
 
-  <!-- Чёрная бегущая строка с красными буквами к Новому году -->
   <div class="ny-marquee" role="region" aria-label="Новогодняя скидка">
     <div class="ny-marquee-track">
-      <span>НОВОГОДНЯЯ СКИДКА ДО -25% • УСПЕЙ ЗАБРАТЬ ДО НОВОГО ГОДА • TYPE SHOP DROP •</span>
-      <span>НОВОГОДНЯЯ СКИДКА ДО -25% • УСПЕЙ ЗАБРАТЬ ДО НОВОГО ГОДА • TYPE SHOP DROP •</span>
-      <span>НОВОГОДНЯЯ СКИДКА ДО -25% • УСПЕЙ ЗАБРАТЬ ДО НОВОГО ГОДА • TYPE SHOP DROP •</span>
-      <span>НОВОГОДНЯЯ СКИДКА ДО -25% • УСПЕЙ ЗАБРАТЬ ДО НОВОГО ГОДА • TYPE SHOP DROP •</span>
+      <span>НОВОГОДНЯЯ СКИДКА -25% • УСПЕЙ ДО НОВОГО ГОДА • TYPE SHOP •</span>
+      <span>НОВОГОДНЯЯ СКИДКА -25% • УСПЕЙ ДО НОВОГО ГОДА • TYPE SHOP •</span>
+      <span>НОВОГОДНЯЯ СКИДКА -25% • УСПЕЙ ДО НОВОГО ГОДА • TYPE SHOP •</span>
+      <span>НОВОГОДНЯЯ СКИДКА -25% • УСПЕЙ ДО НОВОГО ГОДА • TYPE SHOP •</span>
     </div>
   </div>
 
-  <!-- Меню по кнопке из 3 полосок: Контакты, Корзина, Избранное -->
   <div class="drawer-backdrop" id="menuDrawer" aria-hidden="true">
     <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Меню магазина">
       <div class="drawer-head">
@@ -85,8 +150,7 @@
   <main class="shop-main">
     <div class="filter-bar" role="tablist" aria-label="Категории">
       <button class="filter-pill active" data-filter="all" type="button">Всё</button>
-      <button class="filter-pill" data-filter="box" type="button">Боксы</button>
-      <button class="filter-pill" data-filter="fridge" type="button">Холодильники</button>
+      <button class="filter-pill" data-filter="seasonal" type="button">Сезонный</button>
       <button class="filter-pill" data-filter="limited" type="button">Лимитка</button>
     </div>
 
@@ -95,7 +159,6 @@
     </section>
   </main>
 
-  <!-- Модальное окно товара -->
   <div class="modal-backdrop" id="productModal" aria-hidden="true">
     <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
       <button class="modal-x" id="closeProductModal" type="button" aria-label="Закрыть">×</button>
@@ -117,7 +180,6 @@
     </article>
   </div>
 
-  <!-- Модальное окно контактов (@mediummi) -->
   <div class="modal-backdrop" id="contactModal" aria-hidden="true">
     <article class="modal-card contact-card" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
       <button class="modal-x" id="closeContactModal" type="button" aria-label="Закрыть">×</button>
